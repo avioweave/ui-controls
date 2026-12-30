@@ -1,5 +1,8 @@
 # AvioWeave UI Controls
 
+<img src="icon.svg" width="72" height="72" alt="icon" align="right">
+
+
 Ported as-is from `@kognabo/lab-controls`
 (git.lewismoten.com, kognabo org). Chosen to read clearly as distinct from [avioweave/controls](https://github.com/avioweave/controls)
 (that repo configures *physical* USB flight hardware, gamepads and the keyboard — this one is
