@@ -1,0 +1,109 @@
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #05070d;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.kglab-app-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--kglab-color-background);
+  color: var(--kglab-color-text);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+}
+
+.kglab-app-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  padding: 1.5rem 1rem;
+  border-right: 1px solid var(--kglab-color-border);
+  background: var(--kglab-color-panel-solid);
+}
+
+.kglab-app-main {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1200px;
+}
+
+.demo-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.demo-sidebar-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--kglab-color-accent-text);
+}
+
+.demo-sidebar-sub {
+  margin: 0 0 1rem;
+  font-size: 0.78rem;
+  color: var(--kglab-color-text-subtle);
+}
+
+.demo-sidebar-link {
+  display: block;
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--kglab-color-text-muted);
+  font-size: 0.88rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.demo-sidebar-link:hover {
+  background: var(--kglab-color-surface-hover);
+  color: var(--kglab-color-text);
+}
+
+.demo-sidebar-link-active {
+  background: var(--kglab-color-surface-active);
+  border-color: var(--kglab-color-border-hover);
+  color: var(--kglab-color-accent-text);
+  font-weight: 600;
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.demo-gauge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.demo-hint {
+  color: var(--kglab-color-text-subtle);
+  font-size: 0.85rem;
+}
+
+.demo-footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--kglab-color-border-subtle);
+  font-size: 0.8rem;
+  color: var(--kglab-color-text-subtle);
+}
+
+.demo-footer a {
+  color: var(--kglab-color-accent-text);
+}
