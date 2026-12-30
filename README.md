@@ -1,10 +1,9 @@
 # AvioWeave UI Controls
 
-> **Working codename — not yet confirmed by Lewis.** Ported as-is from `@kognabo/lab-controls`
-> (git.lewismoten.com, kognabo org); the AvioWeave name/scope hasn't been reviewed by Lewis yet.
-> Chosen to read clearly as distinct from [avioweave/controls](https://github.com/avioweave/controls)
-> (that repo configures *physical* USB flight hardware, gamepads and the keyboard — this one is
-> browser-rendered UI).
+Ported as-is from `@kognabo/lab-controls`
+(git.lewismoten.com, kognabo org). Chosen to read clearly as distinct from [avioweave/controls](https://github.com/avioweave/controls)
+(that repo configures *physical* USB flight hardware, gamepads and the keyboard — this one is
+browser-rendered UI).
 
 React UI controls for in-browser game interfaces: action bars, radial menus, direction pads,
 HUD elements (health/XP bars, minimap, inventory grid, status effects), dialogs, forms, charts,
