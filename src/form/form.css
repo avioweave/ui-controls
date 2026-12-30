@@ -1,0 +1,677 @@
+.kglab-field-grid {
+  display: grid;
+  gap: var(--kglab-space-2xl);
+  min-width: 0;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.kglab-field {
+  display: grid;
+  gap: var(--kglab-space-sm);
+  min-width: 0;
+}
+
+.kglab-field-control {
+  display: grid;
+  gap: var(--kglab-space-sm);
+  min-width: 0;
+}
+
+.kglab-field-label {
+  font-size: var(--kglab-text-lg);
+  color: var(--kglab-color-accent-text);
+}
+
+.kglab-field-required {
+  color: var(--kglab-color-danger);
+  margin-inline-start: 0.2em;
+}
+
+.kglab-field-hint {
+  color: var(--kglab-color-text-muted);
+  font-size: var(--kglab-text-md);
+  line-height: var(--kglab-leading-normal);
+}
+
+.kglab-field-error {
+  color: var(--kglab-color-danger-text);
+  font-size: var(--kglab-text-md);
+  line-height: var(--kglab-leading-normal);
+}
+
+.kglab-field-invalid .kglab-field-input,
+.kglab-field-invalid .kglab-field-select,
+.kglab-field-invalid .kglab-field-textarea {
+  border-color: var(--kglab-color-danger);
+}
+
+.kglab-field-invalid .kglab-field-input:focus,
+.kglab-field-invalid .kglab-field-select:focus,
+.kglab-field-invalid .kglab-field-textarea:focus {
+  border-color: var(--kglab-color-danger-text);
+}
+
+.kglab-field-input,
+.kglab-field-select,
+.kglab-field-textarea {
+  width: 100%;
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-2xl);
+  padding: var(--kglab-space-lg) var(--kglab-space-xl);
+  background: var(--kglab-color-input);
+  color: inherit;
+  transition: border-color var(--kglab-duration-sm) var(--kglab-ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-field-input,
+  .kglab-field-select,
+  .kglab-field-textarea {
+    transition: none;
+  }
+}
+
+.kglab-field-input:focus,
+.kglab-field-select:focus,
+.kglab-field-textarea:focus {
+  border-color: var(--kglab-color-border-hover);
+  outline: none;
+}
+
+.kglab-field-input:focus-visible,
+.kglab-field-select:focus-visible,
+.kglab-field-textarea:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}
+
+.kglab-field-input:disabled,
+.kglab-field-select:disabled,
+.kglab-field-textarea:disabled {
+  opacity: var(--kglab-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.kglab-field-input[type='checkbox'] {
+  width: var(--kglab-size-sm);
+  height: var(--kglab-size-sm);
+  padding: 0;
+  accent-color: var(--kglab-color-accent);
+}
+
+.kglab-field-textarea {
+  resize: vertical;
+  min-height: 14rem;
+}
+
+.kglab-slider-track {
+  display: flex;
+  align-items: center;
+  gap: var(--kglab-space-lg);
+}
+
+.kglab-slider-value {
+  min-width: 3ch;
+  font-size: var(--kglab-text-lg);
+  font-variant-numeric: tabular-nums;
+  color: var(--kglab-color-text-subtle);
+  text-align: end;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/*
+ * The input's own box is the pointer target (WCAG 2.5.8 needs 24px), so it is
+ * 24px tall and paints nothing. The visible 6px bar lives on the range-track
+ * pseudo-elements, which is where it belongs.
+ */
+.kglab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  border: none;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--kglab-duration-sm) var(--kglab-ease-standard);
+}
+
+.kglab-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: var(--kglab-radius-pill);
+  background: linear-gradient(
+    to right,
+    var(--kglab-color-accent-on) var(--kglab-slider-fill, 0%),
+    var(--kglab-color-surface) var(--kglab-slider-fill, 0%)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-slider {
+    transition: none;
+  }
+}
+
+.kglab-slider:disabled {
+  opacity: var(--kglab-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.kglab-slider:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}
+
+.kglab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--kglab-size-xs);
+  height: var(--kglab-size-xs);
+  /* Centre the 16px knob on the 6px track. */
+  margin-top: -5px;
+  border: var(--kglab-border-thick) solid var(--kglab-color-accent-on);
+  border-radius: var(--kglab-radius-circle);
+  background: var(--kglab-color-panel-solid);
+  cursor: pointer;
+  transition:
+    border-color var(--kglab-duration-sm) var(--kglab-ease-standard),
+    transform var(--kglab-duration-sm) var(--kglab-ease-standard);
+}
+@media (hover: hover) {
+  .kglab-slider::-webkit-slider-thumb:hover {
+    transform: scale(var(--kglab-scale-up-lg));
+    border-color: var(--kglab-color-border-hover);
+  }
+}
+
+.kglab-slider::-webkit-slider-thumb:active {
+  transform: scale(var(--kglab-scale-up-md));
+  border-color: var(--kglab-color-accent);
+}
+
+.kglab-slider::-moz-range-thumb {
+  width: var(--kglab-size-xs);
+  height: var(--kglab-size-xs);
+  border: var(--kglab-border-thick) solid var(--kglab-color-accent-on);
+  border-radius: var(--kglab-radius-circle);
+  background: var(--kglab-color-panel-solid);
+  cursor: pointer;
+}
+
+.kglab-slider::-moz-range-track {
+  height: 6px;
+  border-radius: var(--kglab-radius-pill);
+  background: linear-gradient(
+    to right,
+    var(--kglab-color-accent-on) var(--kglab-slider-fill, 0%),
+    var(--kglab-color-surface) var(--kglab-slider-fill, 0%)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-slider::-webkit-slider-thumb {
+    transition: none;
+  }
+}
+
+.kglab-slider--primary {
+  background: linear-gradient(
+    to right,
+    var(--kglab-color-primary-on) var(--kglab-slider-fill, 0%),
+    var(--kglab-color-surface) var(--kglab-slider-fill, 0%)
+  );
+}
+
+.kglab-slider--primary::-webkit-slider-thumb {
+  border-color: var(--kglab-color-primary-on);
+}
+
+.kglab-slider--primary::-moz-range-thumb {
+  border-color: var(--kglab-color-primary-on);
+}
+
+.kglab-slider--secondary {
+  background: linear-gradient(
+    to right,
+    var(--kglab-color-secondary-on) var(--kglab-slider-fill, 0%),
+    var(--kglab-color-surface) var(--kglab-slider-fill, 0%)
+  );
+}
+
+.kglab-slider--secondary::-webkit-slider-thumb {
+  border-color: var(--kglab-color-secondary-on);
+}
+
+.kglab-slider--secondary::-moz-range-thumb {
+  border-color: var(--kglab-color-secondary-on);
+}
+
+.kglab-slider--neutral {
+  background: linear-gradient(
+    to right,
+    var(--kglab-color-neutral-on) var(--kglab-slider-fill, 0%),
+    var(--kglab-color-surface) var(--kglab-slider-fill, 0%)
+  );
+}
+
+.kglab-slider--neutral::-webkit-slider-thumb {
+  border-color: var(--kglab-color-neutral-on);
+}
+
+.kglab-slider--neutral::-moz-range-thumb {
+  border-color: var(--kglab-color-neutral-on);
+}
+
+.kglab-slider--success {
+  background: linear-gradient(
+    to right,
+    var(--kglab-color-success-on) var(--kglab-slider-fill, 0%),
+    var(--kglab-color-surface) var(--kglab-slider-fill, 0%)
+  );
+}
+
+.kglab-slider--success::-webkit-slider-thumb {
+  border-color: var(--kglab-color-success-on);
+}
+
+.kglab-slider--success::-moz-range-thumb {
+  border-color: var(--kglab-color-success-on);
+}
+
+.kglab-slider--warning {
+  background: linear-gradient(
+    to right,
+    var(--kglab-color-warning-on) var(--kglab-slider-fill, 0%),
+    var(--kglab-color-surface) var(--kglab-slider-fill, 0%)
+  );
+}
+
+.kglab-slider--warning::-webkit-slider-thumb {
+  border-color: var(--kglab-color-warning-on);
+}
+
+.kglab-slider--warning::-moz-range-thumb {
+  border-color: var(--kglab-color-warning-on);
+}
+
+.kglab-slider--danger {
+  background: linear-gradient(
+    to right,
+    var(--kglab-color-danger-on) var(--kglab-slider-fill, 0%),
+    var(--kglab-color-surface) var(--kglab-slider-fill, 0%)
+  );
+}
+
+.kglab-slider--danger::-webkit-slider-thumb {
+  border-color: var(--kglab-color-danger-on);
+}
+
+.kglab-slider--danger::-moz-range-thumb {
+  border-color: var(--kglab-color-danger-on);
+}
+
+.kglab-slider--info {
+  background: linear-gradient(
+    to right,
+    var(--kglab-color-info-on) var(--kglab-slider-fill, 0%),
+    var(--kglab-color-surface) var(--kglab-slider-fill, 0%)
+  );
+}
+
+.kglab-slider--info::-webkit-slider-thumb {
+  border-color: var(--kglab-color-info-on);
+}
+
+.kglab-slider--info::-moz-range-thumb {
+  border-color: var(--kglab-color-info-on);
+}
+
+.kglab-toggle-field {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--kglab-space-md);
+}
+
+.kglab-toggle-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 2.6rem;
+  height: 1.4rem;
+  padding: 0;
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-xl);
+  background: var(--kglab-color-surface);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background var(--kglab-duration-md) var(--kglab-ease-standard),
+    border-color var(--kglab-duration-md) var(--kglab-ease-standard);
+}
+
+/* Hit expander: the pill paints 22.4px tall; WCAG 2.5.8 wants 24px of target. */
+.kglab-toggle-track::before {
+  content: '';
+  position: absolute;
+  inset-block: -2px;
+  inset-inline: 0;
+  z-index: var(--kglab-layer-base);
+  border-radius: inherit;
+}
+
+.kglab-toggle-track:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}
+
+.kglab-toggle-on {
+  background: var(--kglab-color-accent-soft);
+  border-color: var(--kglab-color-accent);
+}
+
+.kglab-toggle-thumb {
+  position: absolute;
+  inset-inline-start: 2px;
+  width: var(--kglab-size-xs);
+  height: var(--kglab-size-xs);
+  border-radius: var(--kglab-radius-circle);
+  background: var(--kglab-color-text-muted);
+  transition: inset-inline-start var(--kglab-duration-md)
+    var(--kglab-ease-standard);
+}
+
+.kglab-toggle-on .kglab-toggle-thumb {
+  inset-inline-start: calc(100% - 1rem - 2px);
+  background: var(--kglab-color-accent);
+}
+
+.kglab-toggle-track:disabled {
+  opacity: var(--kglab-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.kglab-toggle-disabled {
+  opacity: var(--kglab-opacity-disabled);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-toggle-track,
+  .kglab-toggle-thumb {
+    transition: none;
+  }
+}
+
+.kglab-search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.kglab-search-field-icon {
+  position: absolute;
+  inset-inline-start: 0.75rem;
+  font-size: var(--kglab-text-xl);
+  line-height: var(--kglab-leading-none);
+  color: var(--kglab-color-text-subtle);
+  pointer-events: none;
+}
+
+.kglab-search-field-input {
+  padding-inline-start: var(--kglab-space-6xl);
+  padding-inline-end: var(--kglab-space-6xl);
+}
+
+.kglab-search-field-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.kglab-search-field-clear {
+  position: absolute;
+  inset-inline-end: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  width: var(--kglab-size-sm);
+  height: var(--kglab-size-sm);
+  border: none;
+  border-radius: var(--kglab-radius-circle);
+  background: var(--kglab-color-surface);
+  color: var(--kglab-color-text-subtle);
+  font-size: var(--kglab-text-xs);
+  line-height: var(--kglab-leading-none);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  opacity: var(--kglab-opacity-muted);
+  transition:
+    opacity var(--kglab-duration-sm) var(--kglab-ease-standard),
+    scale var(--kglab-duration-2xs) var(--kglab-ease-standard);
+}
+
+/* Hit expander: the button paints 20.8px square; WCAG 2.5.8 wants 24px. */
+.kglab-search-field-clear::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: var(--kglab-layer-base);
+  border-radius: inherit;
+}
+
+.kglab-search-field-clear:disabled {
+  opacity: var(--kglab-opacity-disabled);
+  cursor: not-allowed;
+}
+@media (hover: hover) {
+  .kglab-search-field-clear:hover:not(:disabled) {
+    opacity: 1;
+  }
+}
+
+.kglab-search-field-clear:active:not(:disabled) {
+  scale: var(--kglab-scale-in-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-search-field-clear {
+    transition: none;
+  }
+}
+
+.kglab-coordinate-row {
+  display: flex;
+  gap: var(--kglab-space-sm);
+}
+
+.kglab-coordinate-axis {
+  display: flex;
+  align-items: center;
+  gap: var(--kglab-space-xs);
+  flex: 1;
+  min-width: 0;
+}
+
+.kglab-coordinate-axis-label {
+  font-size: var(--kglab-text-sm);
+  font-weight: var(--kglab-weight-semibold);
+  color: var(--kglab-color-text-muted);
+  flex-shrink: 0;
+}
+
+.kglab-coordinate-axis-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.kglab-color-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kglab-space-md);
+  min-width: 0;
+}
+
+.kglab-color-picker--disabled {
+  opacity: var(--kglab-opacity-disabled);
+}
+
+.kglab-color-picker-head {
+  display: flex;
+  gap: var(--kglab-space-sm);
+  align-items: stretch;
+}
+
+.kglab-color-picker-preview {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: var(--kglab-space-md) var(--kglab-space-lg);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-lg);
+  font-family: var(--kglab-font-code);
+  font-size: var(--kglab-text-lg);
+  font-weight: var(--kglab-weight-semibold);
+  letter-spacing: var(--kglab-tracking-wide);
+}
+
+.kglab-color-picker-hex {
+  width: 9ch;
+  padding: var(--kglab-space-sm) var(--kglab-space-sm);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-lg);
+  background: var(--kglab-color-surface);
+  color: var(--kglab-color-text);
+  font-family: var(--kglab-font-code);
+  font-size: var(--kglab-text-xl);
+}
+
+.kglab-color-picker-hex[aria-invalid='true'] {
+  border-color: var(--kglab-color-danger);
+}
+
+/* A rejected hex is a red border and nothing else, so under forced colours the
+   field looks exactly like one holding a colour. `Mark` is the palette's own
+   "look here"; the outline is what survives on a field whose border the user
+   agent has already claimed. */
+@media (forced-colors: active) {
+  .kglab-color-picker-hex[aria-invalid='true'] {
+    border-color: Mark;
+    outline: var(--kglab-border-focus) solid Mark;
+    outline-offset: var(--kglab-focus-ring-offset);
+  }
+}
+
+.kglab-color-picker-hex:disabled,
+.kglab-color-picker-slider:disabled,
+.kglab-color-picker-harmony-select:disabled {
+  cursor: not-allowed;
+}
+
+.kglab-color-picker-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kglab-space-xs);
+}
+
+.kglab-color-picker-slider-row {
+  display: flex;
+  gap: var(--kglab-space-sm);
+  align-items: center;
+}
+
+.kglab-color-picker-slider-label {
+  flex-shrink: 0;
+  width: 6.5rem;
+  font-size: var(--kglab-text-sm);
+  font-weight: var(--kglab-weight-semibold);
+  color: var(--kglab-color-text-muted);
+}
+
+.kglab-color-picker-slider {
+  flex: 1;
+  min-width: 0;
+  /*
+   * The browser draws this one. Without a tint it fills the track in the
+   * operating system's accent, between a label and a readout that are both
+   * theme tokens.
+   */
+  accent-color: var(--kglab-color-accent);
+}
+
+.kglab-color-picker-slider-value {
+  flex-shrink: 0;
+  width: 3.5rem;
+  text-align: end;
+  font-family: var(--kglab-font-code);
+  font-size: var(--kglab-text-sm);
+  color: var(--kglab-color-text-muted);
+}
+
+.kglab-color-picker-harmony {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kglab-space-sm);
+  align-items: center;
+}
+
+.kglab-color-picker-harmony-label {
+  font-size: var(--kglab-text-sm);
+  font-weight: var(--kglab-weight-semibold);
+  color: var(--kglab-color-text-muted);
+}
+
+.kglab-color-picker-harmony-select {
+  padding: var(--kglab-space-xs) var(--kglab-space-sm);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-lg);
+  background: var(--kglab-color-surface);
+  color: var(--kglab-color-text);
+  font-size: var(--kglab-text-xl);
+}
+
+.kglab-color-picker-swatches {
+  display: flex;
+  gap: var(--kglab-space-xs);
+  margin-inline-start: auto;
+}
+
+.kglab-color-picker-swatch {
+  width: var(--kglab-size-xl);
+  height: var(--kglab-size-xl);
+  padding: 0;
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-md);
+  cursor: pointer;
+}
+
+.kglab-color-picker-swatch:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}
+
+.kglab-color-picker-swatch--current {
+  border-color: var(--kglab-color-accent);
+  border-width: var(--kglab-border-thick);
+}
+
+.kglab-color-picker-swatch:disabled {
+  cursor: not-allowed;
+}
+
+.kglab-color-picker-contrast {
+  margin: 0;
+  font-size: var(--kglab-text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--kglab-color-text-muted);
+}
+
+.kglab-color-picker-hex:focus-visible,
+.kglab-color-picker-slider:focus-visible,
+.kglab-color-picker-harmony-select:focus-visible,
+.kglab-search-field-clear:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}

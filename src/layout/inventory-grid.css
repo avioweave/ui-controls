@@ -1,0 +1,87 @@
+@keyframes kglab-inventory-slot-appear {
+  from {
+    opacity: 0;
+    transform: scale(var(--kglab-scale-in-md));
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.kglab-inventory-grid {
+  display: grid;
+  gap: var(--kglab-space-xs);
+}
+
+.kglab-inventory-slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-lg);
+  background: var(--kglab-color-surface);
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  font-size: var(--kglab-text-4xl);
+  padding: 0;
+  transition:
+    border-color var(--kglab-duration-sm) var(--kglab-ease-standard),
+    background var(--kglab-duration-sm) var(--kglab-ease-standard),
+    scale var(--kglab-duration-2xs) var(--kglab-ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-inventory-slot {
+    transition: none;
+  }
+
+  .kglab-inventory-slot-icon {
+    animation: none;
+  }
+}
+@media (hover: hover) {
+  .kglab-inventory-slot:hover:not(:disabled) {
+    border-color: var(--kglab-color-border-hover);
+    background: var(--kglab-color-surface-hover);
+  }
+}
+
+.kglab-inventory-slot:active:not(:disabled) {
+  scale: var(--kglab-scale-in-sm);
+}
+
+.kglab-inventory-slot:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}
+
+.kglab-inventory-slot-selected {
+  border-color: var(--kglab-color-accent);
+  background: var(--kglab-color-accent-soft);
+}
+
+.kglab-inventory-slot-disabled {
+  opacity: var(--kglab-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.kglab-inventory-slot-icon {
+  line-height: var(--kglab-leading-none);
+  animation: kglab-inventory-slot-appear var(--kglab-duration-sm)
+    var(--kglab-ease-decelerate);
+  transform-origin: center;
+}
+
+.kglab-inventory-slot-count {
+  position: absolute;
+  inset-block-end: 0.15rem;
+  inset-inline-end: 0.25rem;
+  font-size: var(--kglab-text-2xs);
+  font-weight: var(--kglab-weight-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--kglab-color-text-muted);
+  line-height: var(--kglab-leading-none);
+}

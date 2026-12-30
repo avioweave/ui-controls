@@ -1,0 +1,11 @@
+node_modules/
+coverage/
+dist/
+storybook-static/
+reports/
+.DS_Store
+vitest-reports/
+.vitest-localstorage.db
+dist/
+node_modules/
+coverage/

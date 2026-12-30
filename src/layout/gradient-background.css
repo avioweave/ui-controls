@@ -1,0 +1,107 @@
+.kglab-gradient-bg {
+  --kglab-gradient-bg-stop: transparent;
+}
+
+.kglab-gradient-bg-neutral {
+  --kglab-gradient-bg-stop: var(--kglab-color-neutral-on);
+}
+
+.kglab-gradient-bg-accent {
+  --kglab-gradient-bg-stop: var(--kglab-color-accent-on);
+}
+
+.kglab-gradient-bg-primary {
+  --kglab-gradient-bg-stop: var(--kglab-color-primary-on);
+}
+
+.kglab-gradient-bg-secondary {
+  --kglab-gradient-bg-stop: var(--kglab-color-secondary-on);
+}
+
+.kglab-gradient-bg-success {
+  --kglab-gradient-bg-stop: var(--kglab-color-success-on);
+}
+
+.kglab-gradient-bg-warning {
+  --kglab-gradient-bg-stop: var(--kglab-color-warning-on);
+}
+
+.kglab-gradient-bg-danger {
+  --kglab-gradient-bg-stop: var(--kglab-color-danger-on);
+}
+
+.kglab-gradient-bg-info {
+  --kglab-gradient-bg-stop: var(--kglab-color-info-on);
+}
+
+.kglab-gradient-bg-top {
+  background: linear-gradient(
+    to top,
+    transparent,
+    var(--kglab-gradient-bg-stop) 70%
+  );
+}
+
+.kglab-gradient-bg-bottom {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--kglab-gradient-bg-stop) 70%
+  );
+}
+
+.kglab-gradient-bg-left {
+  background: linear-gradient(
+    to left,
+    transparent,
+    var(--kglab-gradient-bg-stop) 70%
+  );
+}
+
+.kglab-gradient-bg-right {
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--kglab-gradient-bg-stop) 70%
+  );
+}
+
+.kglab-gradient-bg-top-left {
+  background: linear-gradient(
+    to top left,
+    transparent,
+    var(--kglab-gradient-bg-stop) 70%
+  );
+}
+
+.kglab-gradient-bg-top-right {
+  background: linear-gradient(
+    to top right,
+    transparent,
+    var(--kglab-gradient-bg-stop) 70%
+  );
+}
+
+.kglab-gradient-bg-bottom-left {
+  background: linear-gradient(
+    to bottom left,
+    transparent,
+    var(--kglab-gradient-bg-stop) 70%
+  );
+}
+
+.kglab-gradient-bg-bottom-right {
+  background: linear-gradient(
+    to bottom right,
+    transparent,
+    var(--kglab-gradient-bg-stop) 70%
+  );
+}
+
+.kglab-gradient-bg-center {
+  background: radial-gradient(
+    ellipse at center,
+    var(--kglab-gradient-bg-stop) 30%,
+    transparent 70%
+  );
+}

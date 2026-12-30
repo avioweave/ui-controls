@@ -1,0 +1,104 @@
+.kglab-pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kglab-space-2xs);
+}
+
+.kglab-pagination-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-pill);
+  padding: 0 var(--kglab-space-sm);
+  background: var(--kglab-color-surface);
+  color: inherit;
+  font-size: var(--kglab-text-lg);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color var(--kglab-duration-sm) var(--kglab-ease-standard),
+    background var(--kglab-duration-sm) var(--kglab-ease-standard),
+    scale var(--kglab-duration-2xs) var(--kglab-ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-pagination-button {
+    transition: none;
+  }
+}
+
+.kglab-pagination-button:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}
+@media (hover: hover) {
+  .kglab-pagination-button:hover:not(:disabled):not([aria-disabled='true']) {
+    border-color: var(--kglab-color-border-hover);
+    background: var(--kglab-color-surface-hover);
+  }
+}
+
+.kglab-pagination-button:active:not(:disabled):not([aria-disabled='true']) {
+  scale: var(--kglab-scale-in-sm);
+}
+
+.kglab-pagination-button:disabled,
+.kglab-pagination-button[aria-disabled='true'] {
+  opacity: var(--kglab-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.kglab-pagination-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3rem;
+  padding: 0 var(--kglab-space-sm);
+  font-size: var(--kglab-text-lg);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--kglab-color-text-muted);
+}
+
+.kglab-pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kglab-space-2xl);
+  flex-wrap: wrap;
+}
+
+.kglab-page-size-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kglab-space-sm);
+  font-size: var(--kglab-text-lg);
+  cursor: pointer;
+}
+
+.kglab-page-size-label {
+  color: var(--kglab-color-text-muted);
+}
+
+.kglab-page-size-select {
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-pill);
+  padding: var(--kglab-space-xs) var(--kglab-space-lg);
+  background: var(--kglab-color-surface);
+  color: inherit;
+  font-size: var(--kglab-text-xl);
+  cursor: pointer;
+}
+
+.kglab-page-size-select:disabled {
+  opacity: var(--kglab-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.kglab-page-size-select:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}

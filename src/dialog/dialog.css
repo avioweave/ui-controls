@@ -1,0 +1,66 @@
+@keyframes kglab-dialog-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes kglab-dialog-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(var(--kglab-scale-in-sm));
+  }
+}
+
+.kglab-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--kglab-layer-modal);
+  display: grid;
+  place-items: center;
+  padding: var(--kglab-space-3xl);
+  background: var(--kglab-color-overlay);
+  backdrop-filter: blur(var(--kglab-blur-sm));
+  animation: kglab-dialog-backdrop-in var(--kglab-duration-md)
+    var(--kglab-ease-decelerate);
+}
+
+.kglab-dialog {
+  width: min(100%, 36rem);
+  max-height: calc(100dvh - 2.5rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: var(--kglab-space-2xl) var(--kglab-space-3xl);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-3xl);
+  background: var(--kglab-color-panel-solid);
+  color: inherit;
+  box-shadow: var(--kglab-elevation-3xl) var(--kglab-color-shadow-heavy);
+  animation: kglab-dialog-scale-in var(--kglab-duration-md)
+    var(--kglab-ease-decelerate);
+  transform-origin: center;
+}
+
+.kglab-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kglab-space-lg);
+  margin-block-end: var(--kglab-space-xl);
+}
+
+.kglab-dialog-head h3 {
+  margin: 0;
+}
+
+.kglab-dialog p {
+  margin: var(--kglab-space-lg) 0 0;
+  color: var(--kglab-color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-dialog-backdrop,
+  .kglab-dialog {
+    animation: none;
+  }
+}

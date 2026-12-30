@@ -1,0 +1,40 @@
+.kglab-sample-map {
+  position: relative;
+  min-height: 28rem;
+  overflow: hidden;
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-3xl);
+  background: var(--kglab-color-panel);
+}
+
+.kglab-sample-map-grid {
+  position: absolute;
+  inset: 0;
+  z-index: var(--kglab-layer-base);
+  background-image:
+    linear-gradient(
+      to bottom,
+      var(--kglab-color-border-subtle) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to right,
+      var(--kglab-color-border-subtle) 1px,
+      transparent 1px
+    );
+  background-size: 12.5% 12.5%;
+  opacity: var(--kglab-opacity-strong);
+}
+
+.kglab-sample-map-node {
+  position: absolute;
+  display: grid;
+  gap: var(--kglab-space-xs);
+  max-width: 11rem;
+  padding: var(--kglab-space-lg) var(--kglab-space-xl);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-2xl);
+  background: var(--kglab-color-panel-solid);
+  box-shadow: var(--kglab-elevation-2xl) var(--kglab-color-shadow-heavy);
+  transform: translate(-50%, -50%);
+}

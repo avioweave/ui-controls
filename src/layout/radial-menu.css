@@ -1,0 +1,88 @@
+.kglab-radial-menu {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes kglab-radial-item-pop-in {
+  from {
+    opacity: 0;
+    scale: var(--kglab-scale-in-full);
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.kglab-radial-menu-item {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--kglab-size-3xl);
+  height: var(--kglab-size-3xl);
+  border-radius: var(--kglab-radius-circle);
+  border: var(--kglab-border-thick) solid var(--kglab-color-border);
+  background: var(--kglab-color-surface);
+  color: var(--kglab-color-text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  font-size: var(--kglab-text-2xl);
+  animation: kglab-radial-item-pop-in var(--kglab-duration-md)
+    var(--kglab-ease-decelerate) both;
+  transition:
+    scale var(--kglab-duration-md) var(--kglab-ease-standard),
+    background var(--kglab-duration-sm) var(--kglab-ease-standard),
+    border-color var(--kglab-duration-sm) var(--kglab-ease-standard);
+}
+@media (hover: hover) {
+  .kglab-radial-menu-item:hover {
+    background: var(--kglab-color-surface-hover);
+    border-color: var(--kglab-color-primary);
+    scale: var(--kglab-scale-up-md);
+  }
+}
+
+.kglab-radial-menu-item:active {
+  scale: var(--kglab-scale-up-xs);
+}
+
+.kglab-radial-menu-item:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}
+
+.kglab-radial-menu-item:disabled {
+  opacity: var(--kglab-opacity-disabled);
+  cursor: not-allowed;
+}
+@media (hover: hover) {
+  .kglab-radial-menu-item:disabled:hover {
+    background: var(--kglab-color-surface);
+    border-color: var(--kglab-color-border);
+    scale: 1;
+  }
+}
+
+.kglab-radial-menu-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--kglab-size-4xl);
+  height: var(--kglab-size-4xl);
+  border-radius: var(--kglab-radius-circle);
+  background: var(--kglab-color-primary-bg);
+  border: var(--kglab-border-thick) solid var(--kglab-color-primary-border);
+  color: var(--kglab-color-primary);
+  font-weight: var(--kglab-weight-semibold);
+  z-index: var(--kglab-layer-raised);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-radial-menu-item {
+    animation: none;
+    transition: none;
+  }
+}

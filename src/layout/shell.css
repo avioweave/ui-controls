@@ -1,0 +1,170 @@
+.kglab-app-shell {
+  display: grid;
+  grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+/* The sidebar's wash, on a layer rather than on the column.
+   `backdrop-filter` makes its element the containing block for every
+   `position: fixed` descendant under it, and the sidebar is a slot the
+   consumer fills - so the blur lives on a pseudo-element, which is nobody's
+   ancestor. Same cell as the sidebar, painted before it in DOM order, and
+   sticky to the same 100vh the sidebar pins itself to. */
+.kglab-app-shell::before {
+  content: '';
+  grid-row: 1;
+  grid-column: 1;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: var(--kglab-color-panel);
+  backdrop-filter: blur(var(--kglab-blur-lg));
+}
+
+.kglab-app-sidebar {
+  grid-row: 1;
+  grid-column: 1;
+  position: sticky;
+  top: 0;
+  z-index: var(--kglab-layer-sticky);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--kglab-space-3xl);
+  min-width: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: var(--kglab-space-4xl) var(--kglab-space-3xl);
+  border-inline-end: 1px solid var(--kglab-color-border);
+}
+
+.kglab-sidebar-main {
+  display: grid;
+  gap: var(--kglab-space-2xl);
+  align-content: start;
+  justify-items: stretch;
+  min-width: 0;
+}
+
+.kglab-app-main {
+  grid-row: 1;
+  grid-column: 2;
+  min-width: 0;
+  padding: var(--kglab-space-6xl);
+  /* `clip` rather than `hidden`: a scrollable value on one axis computes the
+     other to `auto`, which would make the main column a scroll container and
+     the scrollport for every sticky descendant under it. `visible` on y was
+     the initial value written down, and it is what the pair coerced. */
+  overflow-x: clip;
+
+  /* `isolation` and not `contain: paint`. Both make a stacking context; only
+     containment also makes this column the containing block for fixed
+     descendants and clips them to it, and this column is the slot the whole
+     page renders into - including `LabDialog`, `ContextMenu` and the toast
+     region, none of which portals out. Paint containment also clipped the y
+     axis the rule above deliberately leaves `visible`. */
+  isolation: isolate;
+}
+
+.kglab-brand-block {
+  display: grid;
+  justify-items: center;
+  gap: var(--kglab-space-sm);
+  max-width: 16rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.kglab-brand-block h1 {
+  margin: 0;
+  font-size: var(--kglab-text-5xl);
+  line-height: var(--kglab-leading-none);
+  font-family: var(--kglab-font-display);
+}
+
+.kglab-brand-logo {
+  display: block;
+  width: var(--kglab-size-6xl);
+  height: var(--kglab-size-6xl);
+  margin: 0;
+  filter: drop-shadow(var(--kglab-elevation-lg) var(--kglab-color-shadow));
+}
+
+.kglab-lede {
+  margin: var(--kglab-space-3xs) 0 0;
+  color: var(--kglab-color-text-muted);
+  font-size: var(--kglab-text-lg);
+  line-height: var(--kglab-leading-normal);
+}
+
+.kglab-sidebar-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--kglab-space-2xs) var(--kglab-space-sm);
+  margin: var(--kglab-space-5xl) 0 0;
+  padding-block-start: var(--kglab-space-2xl);
+  border-block-start: 1px solid var(--kglab-color-border);
+  color: var(--kglab-color-text-muted);
+  font-size: var(--kglab-text-lg);
+  line-height: var(--kglab-leading-relaxed);
+  text-align: center;
+}
+
+.kglab-sidebar-link-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kglab-space-sm);
+}
+
+.kglab-sidebar-links a {
+  color: var(--kglab-color-text-muted);
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .kglab-sidebar-links a:hover {
+    color: var(--kglab-color-accent);
+  }
+}
+
+.kglab-sidebar-links span {
+  color: var(--kglab-color-text-subtle);
+}
+
+@media (max-width: 900px) {
+  .kglab-app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .kglab-app-sidebar {
+    gap: var(--kglab-space-2xl);
+    padding: var(--kglab-space-2xl);
+    border-inline-end: 0;
+    border-bottom: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  }
+
+  .kglab-brand-block {
+    max-width: none;
+  }
+
+  .kglab-brand-block h1 {
+    font-size: var(--kglab-text-4xl);
+  }
+
+  .kglab-brand-logo {
+    width: var(--kglab-size-6xl);
+    height: var(--kglab-size-6xl);
+  }
+
+  .kglab-sidebar-links {
+    margin-block-start: 0;
+    padding-block-start: var(--kglab-space-xl);
+    font-size: var(--kglab-text-md);
+  }
+
+  .kglab-app-main {
+    padding: var(--kglab-space-2xl);
+  }
+}

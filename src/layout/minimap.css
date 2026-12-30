@@ -1,0 +1,59 @@
+.kglab-minimap {
+  position: relative;
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-md);
+  background: var(--kglab-color-surface);
+  overflow: hidden;
+  max-width: 8rem;
+}
+
+.kglab-minimap-marker {
+  position: absolute;
+  width: var(--kglab-size-3xs);
+  height: var(--kglab-size-3xs);
+  border-radius: var(--kglab-radius-circle);
+  transform: translate(-50%, -50%);
+  transition:
+    left var(--kglab-duration-md) var(--kglab-ease-standard),
+    top var(--kglab-duration-md) var(--kglab-ease-standard);
+}
+
+.kglab-minimap-marker-player {
+  background: var(--kglab-color-accent);
+  box-shadow: var(--kglab-glow-sm) var(--kglab-color-accent);
+}
+
+.kglab-minimap-marker-target {
+  background: var(--kglab-color-success);
+}
+
+.kglab-minimap-marker-item {
+  background: var(--kglab-color-warning);
+}
+
+.kglab-minimap-marker-danger {
+  background: var(--kglab-color-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-minimap-marker {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kglab-minimap-marker-player {
+    animation: kglab-minimap-pulse var(--kglab-cycle-xl)
+      var(--kglab-ease-smooth) infinite;
+  }
+}
+
+@keyframes kglab-minimap-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: var(--kglab-opacity-muted);
+  }
+}

@@ -1,0 +1,13 @@
+.kglab-horizontal-swipe-control {
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.kglab-horizontal-swipe-control.is-dragging {
+  cursor: grabbing;
+}
+
+.kglab-horizontal-swipe-control--disabled {
+  cursor: not-allowed;
+}

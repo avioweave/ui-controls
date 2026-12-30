@@ -1,0 +1,20 @@
+/**
+ * The announcer is heard, not seen.
+ *
+ * Off-screen positioning with `left: -10000px` would be read by a screen
+ * reader but is skipped by some magnifiers, and `display: none` or
+ * `visibility: hidden` removes the node from the accessibility tree entirely -
+ * which would make this a region that announces nothing at all. A clipped
+ * one-pixel box stays in the tree and takes no space in the layout.
+ */
+.kglab-announce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

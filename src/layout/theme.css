@@ -1,0 +1,703 @@
+.kglab-theme {
+  --kglab-color-background:
+    radial-gradient(circle at top, rgba(210, 157, 86, 0.22), transparent 30%),
+    radial-gradient(
+      circle at bottom left,
+      rgba(78, 132, 184, 0.2),
+      transparent 35%
+    ),
+    linear-gradient(160deg, #0b1020 0%, #10192f 52%, #18263c 100%);
+  --kglab-color-text: rgba(232, 238, 252, 0.94);
+  --kglab-color-text-muted: rgba(232, 238, 252, 0.76);
+  --kglab-color-text-subtle: rgba(232, 238, 252, 0.68);
+  --kglab-color-border: rgba(232, 238, 252, 0.14);
+  --kglab-color-border-subtle: rgba(232, 238, 252, 0.08);
+  --kglab-color-border-hover: rgba(247, 198, 106, 0.6);
+  --kglab-color-surface: rgba(232, 238, 252, 0.04);
+  --kglab-color-surface-hover: rgba(247, 198, 106, 0.12);
+  --kglab-color-surface-active: rgba(247, 198, 106, 0.22);
+  --kglab-color-surface-raised: rgba(12, 16, 28, 0.95);
+  --kglab-color-panel: rgba(12, 18, 32, 0.78);
+  --kglab-color-panel-solid: rgba(9, 15, 28, 0.96);
+  --kglab-color-input: rgba(5, 8, 16, 0.72);
+  --kglab-color-overlay: rgba(3, 6, 14, 0.72);
+  --kglab-color-accent: #f7c66a;
+  --kglab-color-accent-text: #f0d49f;
+  --kglab-color-focus-ring: #f7c66a;
+
+  /* Motion scale. Durations are theme-independent — declared once here and
+     inherited by the light theme. Override on `.kglab-theme` to retime every
+     control at once; `prefers-reduced-motion` still wins (see the reset below). */
+  --kglab-duration-2xs: 80ms;
+  --kglab-duration-xs: 120ms;
+  --kglab-duration-sm: 150ms;
+  --kglab-duration-md: 200ms;
+  --kglab-duration-lg: 300ms;
+  --kglab-duration-xl: 400ms;
+  --kglab-duration-2xl: 600ms;
+
+  /* Cycle scale. The period of an animation that repeats, which is a different
+     decision from how long a one-shot takes: a duration is how fast a control
+     responds, a cycle is how fast it breathes. Kept as its own family because a
+     single scale spanning 80ms to two seconds ends up with tier names that mean
+     nothing at one end of it.
+
+     A `steps()` blink is not on this scale either. One blink per second is
+     locked to the number it is counting, not to the theme. */
+  --kglab-cycle-sm: 600ms;
+  --kglab-cycle-md: 800ms;
+  --kglab-cycle-lg: 1500ms;
+  --kglab-cycle-xl: 2000ms;
+
+  /* Ease scale. The other half of the motion decision: `--kglab-duration-*`
+     says how long, these say how it moves. Named for the shape of the curve
+     rather than for any one component's use, because the same curve is chosen
+     for a toast arriving and for a health bar flashing, and a name that
+     claimed one of those would be lying about the other.
+
+     `steps()` is not on the scale. A blink that toggles between two states is
+     a discrete function, not a curve, and giving it a tier would put "does not
+     ease at all" inside the easing scale. */
+  --kglab-ease-standard: ease;
+  --kglab-ease-decelerate: ease-out;
+  --kglab-ease-accelerate: ease-in;
+  --kglab-ease-smooth: ease-in-out;
+  --kglab-ease-linear: linear;
+
+  /* Opacity scale. Theme-independent like the motion scale: a ratio is a ratio
+     in either theme, so it is declared once here and inherited by the light
+     theme.
+
+     Named by how much the element is held back, not by number, because the
+     question a control asks is "how secondary is this?" and never "is 0.55
+     right?". `ghost` is the faintest thing still on screen (an outer glow
+     ring); `faint` is present-but-inactive (a dimmed graph edge, a system chat
+     line, the trough of a pulse); `dim` is supporting text you are not meant to
+     read first (a timestamp, an unemphasised compass letter); `muted` is an
+     affordance that waits to be noticed (a clear or dismiss button, an empty
+     state icon); `soft` and `strong` are the two barely-held-back levels for
+     content that is fully legible but not the subject.
+
+     `0` and `1` stay literal everywhere. They are not design choices — they are
+     "gone" and "here", and every fade animation needs both as endpoints.
+
+     `disabled` is the one semantic name, resolving through the scale so that
+     "unavailable" and "supporting text" cannot drift apart by accident. */
+  --kglab-opacity-ghost: 0.3;
+  --kglab-opacity-faint: 0.4;
+  --kglab-opacity-dim: 0.5;
+  --kglab-opacity-muted: 0.6;
+  --kglab-opacity-soft: 0.75;
+  --kglab-opacity-strong: 0.85;
+  --kglab-opacity-disabled: var(--kglab-opacity-dim);
+
+  /* Stacking scale. Theme-independent like the motion and opacity scales.
+     Two groups, because `z-index` does two different jobs here.
+
+     `base`/`raised`/`overlay` order children *inside* a component that already
+     owns a stacking context; they are deliberately small so they never compete
+     with the app-level tiers if a component's context is removed. `base` is for
+     full-bleed decoration that must paint under sibling content (cooldown wash,
+     grid lines, edge SVGs).
+
+     The rest are app-level overlays, ordered by how much of the app each one
+     interrupts: chrome that stays put, then things anchored to a trigger, then
+     things that block the page. A toast sits above a modal on purpose — a
+     notification you cannot see because a dialog is open is worse than one that
+     overlaps it — and the context menu sits above the toast because it is the
+     only one of the two the user asked for. Steps of 100 leave room to insert a
+     tier without renumbering the ones above it. */
+  --kglab-layer-base: 0;
+  --kglab-layer-raised: 1;
+  --kglab-layer-overlay: 2;
+  --kglab-layer-sticky: 100;
+  --kglab-layer-dropdown: 200;
+  --kglab-layer-popover: 300;
+  --kglab-layer-tooltip: 400;
+  --kglab-layer-modal: 500;
+  --kglab-layer-toast: 600;
+  --kglab-layer-context-menu: 700;
+
+  /* Corner radius scale. Theme-independent like the motion, opacity and
+     stacking scales.
+
+     `sm` through `3xl` are one geometric-ish run, sized by how much surface the
+     box covers: `sm` for marks inside a control (a skeleton line, a cooldown
+     wash), `md` for small interactive boxes (a key badge, a swatch), `lg` for
+     grouped surfaces (a dropzone, a toast), `xl` for anchored overlays (a
+     tooltip, a popover), `2xl` for cards, `3xl` for panels and dialogs. Corners
+     grow with the box because a fixed radius reads as sharper the larger the
+     box gets.
+
+     Every tier is `px`, not `rem`. A corner is a fixed piece of geometry — two
+     chips side by side should round identically whatever the root font size is,
+     and half of these were already `px`.
+
+     `pill` and `circle` are shapes, not sizes. Use `pill` for anything whose
+     ends should stay round however tall it gets, including hairline tracks
+     where a number equal to the current height only looks like a pill by
+     coincidence. `circle` is for boxes that are square by construction. */
+  --kglab-radius-sm: 4px;
+  --kglab-radius-md: 6px;
+  --kglab-radius-lg: 8px;
+  --kglab-radius-xl: 12px;
+  --kglab-radius-2xl: 16px;
+  --kglab-radius-3xl: 24px;
+  --kglab-radius-pill: 999px;
+  --kglab-radius-circle: 50%;
+
+  /* Stroke widths. Theme-independent like the radius scale, and `px` for the
+     same reason: an edge is a fixed piece of geometry, and a hairline that
+     grew with the root font size would stop being a hairline.
+
+     Two tiers, because the codebase only ever made two decisions — 97
+     declarations wanted the default edge and 54 wanted emphasis. The compass
+     caret's 4px/5px are not strokes; they are a triangle's half-width and
+     height, and `check:border-tokens` exempts them by the `width: 0; height: 0`
+     shape rather than by an allowlist entry.
+
+     `focus` resolves through `thick` rather than carrying its own value, so
+     the focus ring keeps its name and loses its independent number. WCAG 2.4.11
+     puts a floor under indicator thickness; this is the one place to raise it. */
+  --kglab-border-hairline: 1px;
+  --kglab-border-thick: 2px;
+  --kglab-border-focus: var(--kglab-border-thick);
+
+  /* Where the focus ring sits, the other half of the decision
+     `--kglab-border-focus` starts. An outline is drawn from its offset
+     outward, so the two are coupled and only one of them is free.
+
+     `offset` is the free one: how far the ring stands off a box with room
+     around it. `inset` is not — a ring flush inside its own border box is
+     `[-w, 0]`, so the offset has to be the negation of the width, and any
+     other number puts part of the ring back outside the very edge that was
+     clipping it. Written as the negation rather than as `-2px` so raising
+     `borderFocus` cannot quietly re-clip the six controls that are inset
+     because they were being clipped. */
+  --kglab-focus-ring-offset: 2px;
+  --kglab-focus-ring-inset: calc(-1 * var(--kglab-border-focus));
+
+  /* Spacing scale. Theme-independent like the other structural scales.
+
+     A 2px grid to 16px, then 4px. Every tier is `rem` — space must grow with
+     the reader's root font size, unlike `--kglab-radius-*` which is `px`.
+     Twelve tiers, matching the `--kglab-text-*` naming (`2xs`…`6xl`). */
+  --kglab-space-3xs: 0.125rem;
+  --kglab-space-2xs: 0.25rem;
+  --kglab-space-xs: 0.375rem;
+  --kglab-space-sm: 0.5rem;
+  --kglab-space-md: 0.625rem;
+  --kglab-space-lg: 0.75rem;
+  --kglab-space-xl: 0.875rem;
+  --kglab-space-2xl: 1rem;
+  --kglab-space-3xl: 1.25rem;
+  --kglab-space-4xl: 1.5rem;
+  --kglab-space-5xl: 1.75rem;
+  --kglab-space-6xl: 2rem;
+
+  /* Square control-size scale. Theme-independent like the other structural
+     scales.
+
+     This is the box-size ladder for controls whose width equals their height:
+     icon buttons, avatars, thumbs, swatches, spinners, and other square marks.
+     Values stay in `rem` for the same reason spacing and type do: when the
+     reader raises the root font size, controls should grow with the text they
+     sit beside. `200px` flight instruments stay out of this ladder on purpose;
+     they are one component-local dimension, not a general control tier. */
+  --kglab-size-3xs: 0.375rem;
+  --kglab-size-2xs: 0.875rem;
+  --kglab-size-xs: 1rem;
+  --kglab-size-sm: 1.25rem;
+  --kglab-size-md: 1.5rem;
+  --kglab-size-lg: 1.75rem;
+  --kglab-size-xl: 2rem;
+  --kglab-size-2xl: 2.25rem;
+  --kglab-size-3xl: 2.5rem;
+  --kglab-size-4xl: 3rem;
+  --kglab-size-5xl: 3.25rem;
+  --kglab-size-6xl: 4.5rem;
+
+  /* Elevation scale. Theme-independent like the other structural scales.
+
+     The geometry of a drop shadow only — offset and blur, no colour. The
+     weight is a separate decision that already has its own tokens
+     (`--kglab-color-shadow`, `--kglab-color-shadow-heavy`), so a shadow is
+     written as a tier plus a weight:
+
+       box-shadow: var(--kglab-elevation-lg) var(--kglab-color-shadow-heavy);
+
+     Pairing every tier with every weight instead would need ten tokens to
+     describe six shapes, half of them unused.
+
+     Tiers are how far off the page the surface floats: `xs` for something
+     resting flat on its surface rather than above it (a keycap while it is
+     held down), `sm` for a mark that is
+     barely lifted (a card face, a keycap), `md` for small floating boxes (a
+     toast, a language menu), `lg` for anchored overlays (a tooltip, a context
+     menu, a dragged window), `xl` for a window being moved or a control being
+     pressed, `2xl` for panels and maps, `3xl` for full-screen surfaces (a
+     dialog, the app shell, an error boundary).
+
+     Every tier is `px`, for the same reason `--kglab-radius-*` is: a shadow is
+     fixed geometry, and two panels side by side should cast the same shadow
+     whatever the root font size is. */
+  --kglab-elevation-xs: 0 0 1px;
+  --kglab-elevation-sm: 0 1px 2px;
+  --kglab-elevation-md: 0 4px 12px;
+  --kglab-elevation-lg: 0 8px 24px;
+  --kglab-elevation-xl: 0 12px 32px;
+  --kglab-elevation-2xl: 0 18px 44px;
+  --kglab-elevation-3xl: 0 24px 80px;
+
+  /* Glow scale. Theme-independent, and geometry only like the elevation
+     scale above.
+
+     A glow is a shadow with no offset: `0 0 <blur>`, coloured by whatever it
+     is signalling (a success ring on a skill node, the accent on a focused
+     minimap). It is a separate ladder from `--kglab-elevation-*` because it
+     says "this is lit", not "this is above". `px` for the same reason. */
+  --kglab-glow-sm: 0 0 4px;
+  --kglab-glow-md: 0 0 8px;
+  --kglab-glow-lg: 0 0 12px;
+  --kglab-glow-xl: 0 0 16px;
+
+  /* Backdrop blur scale. Theme-independent.
+
+     How much of the page a translucent surface dissolves behind it. `sm` for a
+     surface the reader is meant to see past (a dialog scrim over its own
+     page), `lg` for the app shell's frosted chrome, which should read as a
+     panel rather than as a window. */
+  --kglab-blur-sm: 10px;
+  --kglab-blur-lg: 20px;
+
+  --kglab-color-accent-soft: rgba(247, 198, 106, 0.1);
+  --kglab-color-success: rgba(111, 194, 150, 0.45);
+  --kglab-color-success-bg: rgba(111, 194, 150, 0.08);
+  --kglab-color-warning: rgba(247, 198, 106, 0.45);
+  --kglab-color-warning-bg: rgba(247, 198, 106, 0.08);
+  --kglab-color-danger: rgba(232, 120, 120, 0.45);
+  --kglab-color-danger-bg: rgba(232, 120, 120, 0.08);
+  --kglab-color-danger-text: #ff9c9c;
+  --kglab-color-code-bg: rgba(5, 8, 16, 0.72);
+  --kglab-color-code-text: #cfe1ff;
+  --kglab-color-info: rgba(111, 194, 225, 0.9);
+  --kglab-color-info-bg: rgba(111, 194, 225, 0.08);
+  --kglab-color-info-muted: rgba(111, 194, 225, 0.58);
+  --kglab-color-primary: rgba(110, 160, 230, 0.9);
+  --kglab-color-primary-bg: rgba(110, 160, 230, 0.14);
+  --kglab-color-primary-border: rgba(110, 160, 230, 0.45);
+  --kglab-color-secondary: rgba(180, 170, 200, 0.85);
+  --kglab-color-secondary-bg: rgba(180, 170, 200, 0.1);
+  --kglab-color-secondary-border: rgba(180, 170, 200, 0.3);
+  --kglab-color-shadow: rgba(0, 0, 0, 0.22);
+  --kglab-color-shadow-heavy: rgba(0, 0, 0, 0.32);
+  --kglab-color-highlight: rgba(255, 255, 255, 0.05);
+  --kglab-color-highlight-strong: rgba(255, 255, 255, 0.24);
+  --kglab-color-highlight-gloss: rgba(255, 255, 255, 0.32);
+  /* Flight-instrument palette. A dial is a physical object rather than a UI
+     surface, so the face and its markings stay dark in both themes; only the
+     bezel — the case the dial is set into — follows the surrounding panel.
+     The index amber is deliberately its own token rather than
+     `--kglab-color-accent`: the light theme's accent (#a57318) would not read
+     against a #1a1a1a face. */
+  --kglab-color-instrument-bezel: #2a2a2a;
+  --kglab-color-instrument-bezel-edge: #555;
+  --kglab-color-instrument-face: #1a1a1a;
+  --kglab-color-instrument-inset: #111;
+  --kglab-color-instrument-inset-edge: #666;
+  --kglab-color-instrument-hub: #333;
+  --kglab-color-instrument-ball: #222;
+  --kglab-color-instrument-marking: #e0e0e0;
+  --kglab-color-instrument-marking-muted: #888;
+  --kglab-color-instrument-marking-strong: #fff;
+  --kglab-color-instrument-needle-minor: #aaa;
+  --kglab-color-instrument-index: #f0c040;
+  --kglab-color-instrument-bug: #40b0f0;
+  --kglab-color-instrument-sky: #3366aa;
+  --kglab-color-instrument-ground: #6b4226;
+  --kglab-color-instrument-arc-green: #3a3;
+  --kglab-color-instrument-arc-white: #ccc;
+  --kglab-color-instrument-arc-yellow: #cc3;
+  --kglab-color-instrument-arc-red: #c33;
+
+  /* Instrument line weights, the other half of the palette above. Nineteen
+     tokens say what colour a dial is; without these, nothing says how heavy
+     its lines are, so a game could recolour the panel and not re-weight it.
+
+     Unitless because `stroke-width` measures SVG user units, and all six dials
+     draw into `viewBox="0 0 200 200"` — one frame, so one scale. That frame is
+     also why these are not `--kglab-border-*`: a border is device pixels on a
+     box, a stroke is user units inside a viewBox, and the same number means
+     different thicknesses in the two. For the same reason the scale is
+     rejected outside `display.css`, where the viewBox differs.
+
+     Four tiers, because the paint beside each stroke already implied them:
+     every `bezel-edge` was 2, every `marking-muted` 1, every `marking` 2 but
+     one. The band is not the fifth tier — it is the width of a coloured speed
+     band across the airspeed face rather than the weight of a marking, and
+     calling it the boldest line would describe it wrongly. */
+  --kglab-instrument-stroke-xs: 0.5;
+  --kglab-instrument-stroke-sm: 1;
+  --kglab-instrument-stroke-md: 2;
+  --kglab-instrument-stroke-lg: 3;
+  --kglab-instrument-arc-width: 6;
+
+  /* Motion-distance scale. Theme-independent like the other structural
+     scales.
+
+     How far a moving element travels, the distance half of a gesture whose
+     timing already comes from `--kglab-duration-*` and `--kglab-ease-*`.
+     Three of these coincide with a `--kglab-space-*` tier today, which is why
+     they are a separate family rather than a reuse: a chip's padding and a
+     toast's entrance travel are two decisions that only happen to agree, and
+     folding them together makes the next padding retune restyle the motion.
+     The 1px hover lift has no space tier at all.
+
+     Four tiers, drawn from what the stylesheets already used: 1px for the
+     lift and press of a control under the pointer, and three entrance
+     distances that scaled with how far the thing entering sits from the
+     reader — an attached popover at 0.25rem, a panel or log line at 0.5rem,
+     a toast crossing the viewport at 0.75rem.
+
+     Lengths only. A `scale()` factor is a unitless ratio, not a distance, so
+     it is not on this ladder and `check:shift-tokens` rejects it there. */
+  --kglab-shift-2xs: 1px;
+  --kglab-shift-xs: 0.25rem;
+  --kglab-shift-sm: 0.5rem;
+  --kglab-shift-md: 0.75rem;
+  /* Motion-size scale. Theme-independent like the other structural scales.
+
+     How far from its resting size a moving element starts or grows, the size
+     half of the same gesture `--kglab-shift-*` gives a distance and
+     `--kglab-duration-*` a length of time. Two families rather than one
+     ladder crossing 1: growing past rest and starting below it are opposite
+     decisions, and a single scale through 1 would file "barely bigger" and
+     "barely smaller" at its two ends.
+
+     In both families the tier name reads as departure from rest, so `sm` is
+     the smallest change in each: `--kglab-scale-in-sm` is 5% under, and
+     `--kglab-scale-up-xs` is 3% over. Written in departure order the values
+     are monotone within each family, which is what makes the names predict
+     which of two factors is the bigger move.
+
+     Unitless only. These are ratios, and `check:scale-tokens` rejects one
+     inside `translate()` the way `check:shift-tokens` rejects a length
+     inside `scale()`. */
+  --kglab-scale-in-sm: 0.95;
+  --kglab-scale-in-md: 0.75;
+  --kglab-scale-in-lg: 0.6;
+  --kglab-scale-in-full: 0;
+  --kglab-scale-up-xs: 1.03;
+  --kglab-scale-up-sm: 1.08;
+  --kglab-scale-up-md: 1.15;
+  --kglab-scale-up-lg: 1.2;
+  --kglab-font-body: 'Avenir Next', 'Segoe UI', 'Trebuchet MS', sans-serif;
+  --kglab-font-display:
+    'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+  --kglab-font-code:
+    'SFMono-Regular', 'Cascadia Code', 'Source Code Pro', monospace;
+  /* The gauge faces deliberately stand outside the theme's body face - a dial
+     is an instrument, not body copy. Naming that override makes it themeable
+     instead of invisible; both default to what display.css already drew. */
+  --kglab-font-instrument: sans-serif;
+  --kglab-font-instrument-numeric: monospace;
+  --kglab-text-2xs: 0.625rem;
+  --kglab-text-xs: 0.6875rem;
+  --kglab-text-sm: 0.75rem;
+  --kglab-text-md: 0.8125rem;
+  --kglab-text-lg: 0.875rem;
+  --kglab-text-xl: 1rem;
+  --kglab-text-2xl: 1.125rem;
+  --kglab-text-3xl: 1.25rem;
+  --kglab-text-4xl: 1.5rem;
+  --kglab-text-5xl: 1.75rem;
+  --kglab-text-6xl: 2rem;
+  --kglab-leading-none: 1;
+  --kglab-leading-tight: 1.2;
+  --kglab-leading-normal: 1.4;
+  --kglab-leading-relaxed: 1.5;
+  --kglab-weight-medium: 500;
+  --kglab-weight-semibold: 600;
+  --kglab-weight-bold: 700;
+
+  /* Tracking scale, tightest first. The fourth typographic axis beside
+     `--kglab-text-*`, `--kglab-leading-*` and `--kglab-weight-*`.
+
+     `em` because tracking is a fraction of the glyph, not of the page: the
+     same tier has to open a 10px label and a 32px heading by the same
+     proportion. `normal` is `0` rather than the `normal` keyword so that "no
+     tracking" is a member of the scale a rule can choose, not the absence of
+     a choice. */
+  --kglab-tracking-tight: -0.02em;
+  --kglab-tracking-normal: 0;
+  --kglab-tracking-wide: 0.05em;
+  --kglab-tracking-wider: 0.14em;
+  --kglab-color-chart-bg: #09101f;
+  --kglab-color-chart-grid: rgba(232, 238, 252, 0.12);
+  --kglab-color-chart-frame: rgba(232, 238, 252, 0.3);
+  --kglab-color-chart-marker: #f7c66a;
+  --kglab-color-chart-point: rgba(111, 194, 225, 0.58);
+  /* Variant grid: every ControlVariant has surface / border / on.
+     `-on` clears 4.5:1 against `-surface`; enforced by
+     scripts/check-theme-tokens.mjs. Opaque on purpose — a translucent fill
+     makes contrast depend on whatever happens to be behind the control. */
+  --kglab-color-neutral-surface: #262d3d;
+  --kglab-color-neutral-border: #535d73;
+  --kglab-color-neutral-on: #96a5c3;
+  --kglab-color-primary-surface: #1e2c44;
+  --kglab-color-primary-on: #6ea0e6;
+  --kglab-color-secondary-surface: #2c2e3e;
+  --kglab-color-secondary-on: #b4aac8;
+  --kglab-color-accent-surface: #39342c;
+  --kglab-color-accent-border: #856e45;
+  --kglab-color-accent-on: #f7c66a;
+  --kglab-color-success-surface: #1e3334;
+  --kglab-color-success-border: #3f6c5b;
+  --kglab-color-success-on: #6fc296;
+  --kglab-color-warning-surface: #382f26;
+  --kglab-color-warning-border: #826337;
+  --kglab-color-warning-on: #f0b050;
+  --kglab-color-danger-surface: #36242e;
+  --kglab-color-danger-border: #7d464c;
+  --kglab-color-danger-on: #e87878;
+  --kglab-color-info-surface: #1e3343;
+  --kglab-color-info-border: #3f6c82;
+  --kglab-color-info-on: #6fc2e1;
+  min-height: 100vh;
+  background: var(--kglab-color-background);
+  color: var(--kglab-color-text);
+  font-family: var(--kglab-font-body);
+
+  /* The surfaces this sheet cannot reach: the scrollbar on every overflowing
+     panel, the caret in every field, the list a `select` opens, spellcheck,
+     autofill. Unset, the user agent paints them light, onto this. */
+  color-scheme: dark;
+}
+
+.kglab-theme[data-theme='light'],
+.kglab-theme[data-theme='light'] .kglab-theme {
+  --kglab-color-chart-bg: #f0f2f8;
+  --kglab-color-chart-grid: rgba(16, 24, 48, 0.1);
+  --kglab-color-chart-frame: rgba(16, 24, 48, 0.25);
+  --kglab-color-chart-marker: #a57318;
+  --kglab-color-chart-point: rgba(30, 120, 170, 0.5);
+  --kglab-color-background:
+    radial-gradient(circle at top, rgba(210, 157, 86, 0.08), transparent 30%),
+    radial-gradient(
+      circle at bottom left,
+      rgba(78, 132, 184, 0.06),
+      transparent 35%
+    ),
+    linear-gradient(160deg, #f0f2f8 0%, #e8ecf4 52%, #dfe4f0 100%);
+  --kglab-color-text: rgba(16, 24, 48, 0.92);
+  --kglab-color-text-muted: rgba(16, 24, 48, 0.64);
+  --kglab-color-text-subtle: rgba(16, 24, 48, 0.52);
+  --kglab-color-border: rgba(16, 24, 48, 0.14);
+  --kglab-color-border-subtle: rgba(16, 24, 48, 0.08);
+  --kglab-color-border-hover: rgba(180, 120, 30, 0.6);
+  --kglab-color-surface: rgba(16, 24, 48, 0.03);
+  --kglab-color-surface-hover: rgba(180, 120, 30, 0.08);
+  --kglab-color-surface-active: rgba(180, 120, 30, 0.16);
+  --kglab-color-surface-raised: rgba(255, 255, 255, 0.95);
+  --kglab-color-panel: rgba(255, 255, 255, 0.82);
+  --kglab-color-panel-solid: rgba(248, 249, 252, 0.98);
+  --kglab-color-input: rgba(255, 255, 255, 0.86);
+  --kglab-color-overlay: rgba(16, 24, 48, 0.36);
+  --kglab-color-accent: #a57318;
+  --kglab-color-accent-text: #7a5510;
+  --kglab-color-focus-ring: #8a5f13;
+  --kglab-color-accent-soft: rgba(180, 120, 30, 0.1);
+  --kglab-color-success: rgba(40, 140, 80, 0.5);
+  --kglab-color-success-bg: rgba(40, 140, 80, 0.08);
+  --kglab-color-warning: rgba(180, 120, 30, 0.5);
+  --kglab-color-warning-bg: rgba(180, 120, 30, 0.08);
+  --kglab-color-danger: rgba(200, 50, 50, 0.5);
+  --kglab-color-danger-bg: rgba(200, 50, 50, 0.06);
+  --kglab-color-danger-text: #b52020;
+  --kglab-color-code-bg: rgba(16, 24, 48, 0.05);
+  --kglab-color-code-text: #1e3a5f;
+  --kglab-color-info: rgba(30, 120, 170, 0.85);
+  --kglab-color-info-bg: rgba(30, 120, 170, 0.08);
+  --kglab-color-info-muted: rgba(30, 120, 170, 0.5);
+  --kglab-color-primary: rgba(40, 100, 180, 0.9);
+  --kglab-color-primary-bg: rgba(40, 100, 180, 0.1);
+  --kglab-color-primary-border: rgba(40, 100, 180, 0.4);
+  --kglab-color-secondary: rgba(100, 90, 120, 0.8);
+  --kglab-color-secondary-bg: rgba(100, 90, 120, 0.06);
+  --kglab-color-secondary-border: rgba(100, 90, 120, 0.25);
+  --kglab-color-shadow: rgba(0, 0, 0, 0.08);
+  --kglab-color-shadow-heavy: rgba(0, 0, 0, 0.14);
+  --kglab-color-highlight: rgba(0, 0, 0, 0.03);
+  --kglab-color-highlight-strong: rgba(0, 0, 0, 0.08);
+  --kglab-color-highlight-gloss: rgba(255, 255, 255, 0.6);
+  --kglab-color-instrument-bezel: #ccd2de;
+  --kglab-color-instrument-bezel-edge: #98a1b3;
+  --kglab-color-neutral-surface: #f0f2f7;
+  --kglab-color-neutral-border: #d0d7e4;
+  --kglab-color-neutral-on: #5d6679;
+  --kglab-color-primary-surface: #ebf2fc;
+  --kglab-color-primary-on: #486896;
+  --kglab-color-secondary-surface: #f5f3f7;
+  --kglab-color-secondary-on: #6a6476;
+  --kglab-color-accent-surface: #fef7ea;
+  --kglab-color-accent-border: #fbe5bc;
+  --kglab-color-accent-on: #806737;
+  --kglab-color-success-surface: #ebf6f0;
+  --kglab-color-success-border: #bee4d0;
+  --kglab-color-success-on: #417259;
+  --kglab-color-warning-surface: #fdf4e7;
+  --kglab-color-warning-border: #f8dbb0;
+  --kglab-color-warning-on: #86632d;
+  --kglab-color-danger-surface: #fcecec;
+  --kglab-color-danger-border: #f5c2c2;
+  --kglab-color-danger-on: #9b5050;
+  --kglab-color-info-surface: #ebf6fb;
+  --kglab-color-info-border: #bee4f2;
+  --kglab-color-info-on: #3f6f80;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  .kglab-theme:not([data-theme='dark']),
+  .kglab-theme:not([data-theme='dark']) .kglab-theme {
+    --kglab-color-chart-bg: #f0f2f8;
+    --kglab-color-chart-grid: rgba(16, 24, 48, 0.1);
+    --kglab-color-chart-frame: rgba(16, 24, 48, 0.25);
+    --kglab-color-chart-marker: #a57318;
+    --kglab-color-chart-point: rgba(30, 120, 170, 0.5);
+    --kglab-color-background:
+      radial-gradient(circle at top, rgba(210, 157, 86, 0.08), transparent 30%),
+      radial-gradient(
+        circle at bottom left,
+        rgba(78, 132, 184, 0.06),
+        transparent 35%
+      ),
+      linear-gradient(160deg, #f0f2f8 0%, #e8ecf4 52%, #dfe4f0 100%);
+    --kglab-color-text: rgba(16, 24, 48, 0.92);
+    --kglab-color-text-muted: rgba(16, 24, 48, 0.64);
+    --kglab-color-text-subtle: rgba(16, 24, 48, 0.52);
+    --kglab-color-border: rgba(16, 24, 48, 0.14);
+    --kglab-color-border-subtle: rgba(16, 24, 48, 0.08);
+    --kglab-color-border-hover: rgba(180, 120, 30, 0.6);
+    --kglab-color-surface: rgba(16, 24, 48, 0.03);
+    --kglab-color-surface-hover: rgba(180, 120, 30, 0.08);
+    --kglab-color-surface-active: rgba(180, 120, 30, 0.16);
+    --kglab-color-surface-raised: rgba(255, 255, 255, 0.95);
+    --kglab-color-panel: rgba(255, 255, 255, 0.82);
+    --kglab-color-panel-solid: rgba(248, 249, 252, 0.98);
+    --kglab-color-input: rgba(255, 255, 255, 0.86);
+    --kglab-color-overlay: rgba(16, 24, 48, 0.36);
+    --kglab-color-accent: #a57318;
+    --kglab-color-accent-text: #7a5510;
+    --kglab-color-focus-ring: #8a5f13;
+    --kglab-color-accent-soft: rgba(180, 120, 30, 0.1);
+    --kglab-color-success: rgba(40, 140, 80, 0.5);
+    --kglab-color-success-bg: rgba(40, 140, 80, 0.08);
+    --kglab-color-warning: rgba(180, 120, 30, 0.5);
+    --kglab-color-warning-bg: rgba(180, 120, 30, 0.08);
+    --kglab-color-danger: rgba(200, 50, 50, 0.5);
+    --kglab-color-danger-bg: rgba(200, 50, 50, 0.06);
+    --kglab-color-danger-text: #b52020;
+    --kglab-color-code-bg: rgba(16, 24, 48, 0.05);
+    --kglab-color-code-text: #1e3a5f;
+    --kglab-color-info: rgba(30, 120, 170, 0.85);
+    --kglab-color-info-bg: rgba(30, 120, 170, 0.08);
+    --kglab-color-info-muted: rgba(30, 120, 170, 0.5);
+    --kglab-color-primary: rgba(40, 100, 180, 0.9);
+    --kglab-color-primary-bg: rgba(40, 100, 180, 0.1);
+    --kglab-color-primary-border: rgba(40, 100, 180, 0.4);
+    --kglab-color-secondary: rgba(100, 90, 120, 0.8);
+    --kglab-color-secondary-bg: rgba(100, 90, 120, 0.06);
+    --kglab-color-secondary-border: rgba(100, 90, 120, 0.25);
+    --kglab-color-shadow: rgba(0, 0, 0, 0.08);
+    --kglab-color-shadow-heavy: rgba(0, 0, 0, 0.14);
+    --kglab-color-highlight: rgba(0, 0, 0, 0.03);
+    --kglab-color-highlight-strong: rgba(0, 0, 0, 0.08);
+    --kglab-color-highlight-gloss: rgba(255, 255, 255, 0.6);
+    --kglab-color-instrument-bezel: #ccd2de;
+    --kglab-color-instrument-bezel-edge: #98a1b3;
+    --kglab-color-neutral-surface: #f0f2f7;
+    --kglab-color-neutral-border: #d0d7e4;
+    --kglab-color-neutral-on: #5d6679;
+    --kglab-color-primary-surface: #ebf2fc;
+    --kglab-color-primary-on: #486896;
+    --kglab-color-secondary-surface: #f5f3f7;
+    --kglab-color-secondary-on: #6a6476;
+    --kglab-color-accent-surface: #fef7ea;
+    --kglab-color-accent-border: #fbe5bc;
+    --kglab-color-accent-on: #806737;
+    --kglab-color-success-surface: #ebf6f0;
+    --kglab-color-success-border: #bee4d0;
+    --kglab-color-success-on: #417259;
+    --kglab-color-warning-surface: #fdf4e7;
+    --kglab-color-warning-border: #f8dbb0;
+    --kglab-color-warning-on: #86632d;
+    --kglab-color-danger-surface: #fcecec;
+    --kglab-color-danger-border: #f5c2c2;
+    --kglab-color-danger-on: #9b5050;
+    --kglab-color-info-surface: #ebf6fb;
+    --kglab-color-info-border: #bee4f2;
+    --kglab-color-info-on: #3f6f80;
+
+    color-scheme: light;
+  }
+}
+
+.kglab-theme,
+.kglab-theme *,
+.kglab-theme *::before,
+.kglab-theme *::after {
+  box-sizing: border-box;
+}
+
+.kglab-theme {
+  transition:
+    color var(--kglab-duration-lg) var(--kglab-ease-standard),
+    background var(--kglab-duration-lg) var(--kglab-ease-standard),
+    background-color var(--kglab-duration-lg) var(--kglab-ease-standard),
+    border-color var(--kglab-duration-lg) var(--kglab-ease-standard),
+    box-shadow var(--kglab-duration-lg) var(--kglab-ease-standard);
+}
+
+.kglab-theme *,
+.kglab-theme *::before,
+.kglab-theme *::after {
+  transition:
+    color var(--kglab-duration-lg) var(--kglab-ease-standard),
+    background var(--kglab-duration-lg) var(--kglab-ease-standard),
+    background-color var(--kglab-duration-lg) var(--kglab-ease-standard),
+    border-color var(--kglab-duration-lg) var(--kglab-ease-standard),
+    box-shadow var(--kglab-duration-lg) var(--kglab-ease-standard),
+    fill var(--kglab-duration-lg) var(--kglab-ease-standard),
+    stroke var(--kglab-duration-lg) var(--kglab-ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-theme,
+  .kglab-theme *,
+  .kglab-theme *::before,
+  .kglab-theme *::after {
+    transition: none !important;
+  }
+}
+
+.kglab-theme a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.kglab-theme button,
+.kglab-theme input,
+.kglab-theme select,
+.kglab-theme textarea {
+  font: inherit;
+}
+
+.kglab-theme code,
+.kglab-theme pre,
+.kglab-theme input,
+.kglab-theme select,
+.kglab-theme textarea {
+  font-family: var(--kglab-font-code);
+}

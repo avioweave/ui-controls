@@ -1,0 +1,64 @@
+.kglab-circular-progress {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kglab-circular-progress-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.kglab-circular-progress-track {
+  stroke: var(--kglab-color-border);
+}
+
+.kglab-circular-progress-fill {
+  transition:
+    stroke-dashoffset var(--kglab-duration-xl) var(--kglab-ease-standard),
+    stroke var(--kglab-duration-lg) var(--kglab-ease-standard);
+}
+
+.kglab-circular-progress--primary {
+  stroke: var(--kglab-color-primary-on);
+}
+
+.kglab-circular-progress--success {
+  stroke: var(--kglab-color-success-on);
+}
+
+.kglab-circular-progress--warning {
+  stroke: var(--kglab-color-warning-on);
+}
+
+.kglab-circular-progress--danger {
+  stroke: var(--kglab-color-danger-on);
+}
+
+.kglab-circular-progress--info {
+  stroke: var(--kglab-color-info-on);
+}
+
+.kglab-circular-progress--accent {
+  stroke: var(--kglab-color-accent-on);
+}
+
+.kglab-circular-progress-center {
+  position: absolute;
+  inset: 0;
+  z-index: var(--kglab-layer-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7em;
+  font-weight: var(--kglab-weight-semibold);
+  color: var(--kglab-color-text);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-circular-progress-fill {
+    transition: none;
+  }
+}

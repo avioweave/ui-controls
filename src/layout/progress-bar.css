@@ -1,0 +1,162 @@
+.kglab-progress-bar {
+  position: relative;
+  height: 1.25rem;
+  overflow: hidden;
+  border-radius: var(--kglab-radius-pill);
+  background: var(--kglab-color-surface);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+}
+
+.kglab-progress-bar-sm {
+  height: 0.5rem;
+}
+
+.kglab-progress-bar-lg {
+  height: 1.75rem;
+}
+
+/*
+ * `width: 0` rather than nothing: an inline width is the only thing that fills
+ * this, and an invalid one is dropped by the browser. A block box with no width
+ * is `auto` - the whole track - so the failure mode of a bad value would be a
+ * full bar. Empty is the honest default.
+ */
+.kglab-progress-bar-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  transition: width var(--kglab-duration-lg) var(--kglab-ease-standard);
+}
+
+.kglab-progress-bar-accent .kglab-progress-bar-fill {
+  background: linear-gradient(
+    to right,
+    var(--kglab-color-accent-on),
+    var(--kglab-color-info-on)
+  );
+}
+
+.kglab-progress-bar-success .kglab-progress-bar-fill {
+  background: var(--kglab-color-success-on);
+}
+
+.kglab-progress-bar-warning .kglab-progress-bar-fill {
+  background: var(--kglab-color-warning-on);
+}
+
+.kglab-progress-bar-danger .kglab-progress-bar-fill {
+  background: var(--kglab-color-danger-on);
+}
+
+.kglab-progress-bar-primary .kglab-progress-bar-fill {
+  background: var(--kglab-color-primary-on);
+}
+
+.kglab-progress-bar-secondary .kglab-progress-bar-fill {
+  background: var(--kglab-color-secondary-on);
+}
+
+.kglab-progress-bar-neutral .kglab-progress-bar-fill {
+  background: var(--kglab-color-neutral-on);
+}
+
+.kglab-progress-bar-info .kglab-progress-bar-fill {
+  background: var(--kglab-color-info-on);
+}
+
+.kglab-progress-bar-animated .kglab-progress-bar-fill {
+  background-image: linear-gradient(
+    -45deg,
+    var(--kglab-color-highlight-strong) 25%,
+    transparent 25%,
+    transparent 50%,
+    var(--kglab-color-highlight-strong) 50%,
+    var(--kglab-color-highlight-strong) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 1rem 1rem;
+  animation: kglab-progress-bar-stripes var(--kglab-cycle-sm)
+    var(--kglab-ease-linear) infinite;
+}
+
+.kglab-progress-bar-indeterminate .kglab-progress-bar-fill {
+  width: 40% !important;
+  animation: kglab-progress-bar-slide var(--kglab-cycle-lg)
+    var(--kglab-ease-smooth) infinite;
+}
+
+.kglab-progress-bar-indeterminate.kglab-progress-bar-animated
+  .kglab-progress-bar-fill {
+  background-image: linear-gradient(
+    -45deg,
+    var(--kglab-color-highlight-strong) 25%,
+    transparent 25%,
+    transparent 50%,
+    var(--kglab-color-highlight-strong) 50%,
+    var(--kglab-color-highlight-strong) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 1rem 1rem;
+  animation:
+    kglab-progress-bar-slide var(--kglab-cycle-lg) var(--kglab-ease-smooth)
+      infinite,
+    kglab-progress-bar-stripes var(--kglab-cycle-sm) var(--kglab-ease-linear)
+      infinite;
+}
+
+@keyframes kglab-progress-bar-stripes {
+  from {
+    background-position: 1rem 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes kglab-progress-bar-slide {
+  0% {
+    margin-inline-start: -40%;
+  }
+  100% {
+    margin-inline-start: 100%;
+  }
+}
+
+.kglab-progress-bar-label {
+  position: absolute;
+  inset: 0;
+  z-index: var(--kglab-layer-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--kglab-text-sm);
+  font-weight: var(--kglab-weight-semibold);
+  color: var(--kglab-color-text);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-progress-bar-fill {
+    transition: none;
+    animation: none;
+  }
+
+  .kglab-progress-bar-indeterminate .kglab-progress-bar-fill {
+    animation: none;
+    margin-inline-start: 30%;
+  }
+
+  /*
+   * These two need their own guards rather than leaning on the
+   * `.kglab-progress-bar-fill` rule above: both outrank it, so a single
+   * low-specificity `animation: none` loses the cascade and the stripes keep
+   * scrolling for exactly the users this query exists for.
+   */
+  .kglab-progress-bar-animated .kglab-progress-bar-fill,
+  .kglab-progress-bar-indeterminate.kglab-progress-bar-animated
+    .kglab-progress-bar-fill {
+    animation: none;
+  }
+}

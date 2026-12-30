@@ -1,0 +1,123 @@
+.kglab-card-deck {
+  --kglab-card-deck-card-width: 5rem;
+  --kglab-card-deck-card-height: 7rem;
+  --kglab-card-deck-offset: 0.2rem;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: calc(
+    var(--kglab-card-deck-card-width) + var(--kglab-card-deck-offset) * 2
+  );
+  height: calc(
+    var(--kglab-card-deck-card-height) + var(--kglab-card-deck-offset) * 2
+  );
+}
+
+.kglab-card-deck--interactive {
+  cursor: pointer;
+}
+
+.kglab-card-deck--interactive:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}
+
+.kglab-card-deck--disabled {
+  cursor: not-allowed;
+  opacity: var(--kglab-opacity-disabled);
+}
+
+.kglab-card-deck-stack {
+  position: relative;
+  width: var(--kglab-card-deck-card-width);
+  height: var(--kglab-card-deck-card-height);
+}
+
+.kglab-card-deck-card {
+  position: absolute;
+  inset: 0;
+  z-index: var(--kglab-layer-base);
+  display: grid;
+  place-items: center;
+  border-radius: var(--kglab-radius-md);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  background: var(--kglab-color-surface);
+  box-shadow: var(--kglab-elevation-sm) var(--kglab-color-shadow);
+  transform: none;
+  transition:
+    transform var(--kglab-duration-sm) var(--kglab-ease-decelerate),
+    box-shadow var(--kglab-duration-sm) var(--kglab-ease-decelerate);
+}
+
+/*
+ * Offsets are keyed off distance from the end so the top (last) card never
+ * moves regardless of how many cards are stacked beneath it.
+ */
+.kglab-card-deck-card:nth-last-child(2) {
+  transform: translate(
+      calc(var(--kglab-card-deck-offset) * -1),
+      calc(var(--kglab-card-deck-offset) * -1)
+    )
+    rotate(-2deg);
+}
+
+.kglab-card-deck-card:nth-last-child(3) {
+  transform: translate(
+      calc(var(--kglab-card-deck-offset) * 0.75),
+      calc(var(--kglab-card-deck-offset) * -1.75)
+    )
+    rotate(1.5deg);
+}
+@media (hover: hover) {
+  .kglab-card-deck--interactive:not(.kglab-card-deck--disabled):hover
+    .kglab-card-deck-card:last-child {
+    transform: translateY(calc(var(--kglab-card-deck-offset) * -1.75))
+      scale(var(--kglab-scale-up-xs));
+    box-shadow: var(--kglab-elevation-md) var(--kglab-color-shadow-heavy);
+  }
+}
+
+.kglab-card-deck-pattern {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--kglab-color-primary-surface),
+    var(--kglab-color-primary-surface) 6px,
+    var(--kglab-color-primary-on) 6px,
+    var(--kglab-color-primary-on) 12px
+  );
+}
+
+.kglab-card-deck-empty-slot {
+  width: var(--kglab-card-deck-card-width);
+  height: var(--kglab-card-deck-card-height);
+  border-radius: var(--kglab-radius-md);
+  border: var(--kglab-border-thick) dashed var(--kglab-color-border);
+  background: transparent;
+}
+
+.kglab-card-deck-count {
+  position: absolute;
+  bottom: -0.6rem;
+  inset-inline-end: -0.6rem;
+  min-width: 1.5rem;
+  padding: var(--kglab-space-3xs) var(--kglab-space-sm);
+  border-radius: var(--kglab-radius-pill);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  background: var(--kglab-color-panel-solid);
+  color: var(--kglab-color-text);
+  font-size: var(--kglab-text-xs);
+  font-weight: var(--kglab-weight-bold);
+  line-height: var(--kglab-leading-tight);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-card-deck-card {
+    transition: none;
+  }
+}

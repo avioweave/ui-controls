@@ -1,0 +1,37 @@
+.kglab-key-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 var(--kglab-space-sm);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-md);
+  background: var(--kglab-color-surface);
+  box-shadow:
+    inset 0 -2px 0 var(--kglab-color-border-subtle),
+    var(--kglab-elevation-sm) var(--kglab-color-shadow);
+  font-family: var(--kglab-font-code);
+  font-size: var(--kglab-text-sm);
+  font-weight: var(--kglab-weight-semibold);
+  line-height: var(--kglab-leading-none);
+  color: var(--kglab-color-text-muted);
+  text-transform: uppercase;
+  transition:
+    transform var(--kglab-duration-2xs) var(--kglab-ease-standard),
+    box-shadow var(--kglab-duration-2xs) var(--kglab-ease-standard);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.kglab-key-badge:active {
+  transform: translateY(var(--kglab-shift-2xs));
+  box-shadow:
+    inset 0 0 0 var(--kglab-color-border-subtle),
+    var(--kglab-elevation-xs) var(--kglab-color-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-key-badge {
+    transition: none;
+  }
+}

@@ -1,0 +1,79 @@
+.kglab-count-badge-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+@keyframes kglab-count-badge-pop {
+  from {
+    transform: scale(var(--kglab-scale-in-full));
+  }
+  60% {
+    transform: scale(var(--kglab-scale-up-md));
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.kglab-count-badge {
+  position: absolute;
+  top: -0.4rem;
+  inset-inline-end: -0.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 var(--kglab-space-xs);
+  border-radius: var(--kglab-radius-pill);
+  font-size: var(--kglab-text-xs);
+  font-weight: var(--kglab-weight-bold);
+  line-height: var(--kglab-leading-none);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  animation: kglab-count-badge-pop var(--kglab-duration-md)
+    var(--kglab-ease-decelerate);
+  transform-origin: center;
+}
+
+.kglab-count-badge-neutral {
+  background: var(--kglab-color-neutral-surface);
+  color: var(--kglab-color-neutral-on);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-neutral-border);
+}
+
+.kglab-count-badge-primary {
+  background: var(--kglab-color-primary-surface);
+  color: var(--kglab-color-primary-on);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-primary-border);
+}
+
+.kglab-count-badge-success {
+  background: var(--kglab-color-success-surface);
+  color: var(--kglab-color-success-on);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-success-border);
+}
+
+.kglab-count-badge-warning {
+  background: var(--kglab-color-warning-surface);
+  color: var(--kglab-color-warning-on);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-warning-border);
+}
+
+.kglab-count-badge-danger {
+  background: var(--kglab-color-danger-surface);
+  color: var(--kglab-color-danger-on);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-danger-border);
+}
+
+.kglab-count-badge-info {
+  background: var(--kglab-color-info-surface);
+  color: var(--kglab-color-info-on);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-info-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-count-badge {
+    animation: none;
+  }
+}

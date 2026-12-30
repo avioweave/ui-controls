@@ -1,0 +1,72 @@
+.kglab-canvas-frame canvas {
+  width: 100%;
+  max-width: 100%;
+  background: var(--kglab-color-input);
+}
+
+.kglab-interactive-canvas {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.kglab-interactive-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.kglab-terrain-stage {
+  min-height: 420px;
+  border-radius: var(--kglab-radius-2xl);
+  overflow: hidden;
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border-subtle);
+  background: var(--kglab-color-input);
+}
+
+.kglab-terrain-stage canvas {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.kglab-canvas-head {
+  margin-block-end: var(--kglab-space-xl);
+}
+
+.kglab-canvas-status {
+  margin: var(--kglab-space-xl) 0 0;
+  color: var(--kglab-color-text-muted);
+  font-size: var(--kglab-text-lg);
+}
+
+.kglab-preview-frame-footer {
+  display: grid;
+  gap: var(--kglab-space-xl);
+}
+
+.kglab-preview-frame-footer .kglab-canvas-status {
+  margin-block-start: 0;
+}
+
+.kglab-preview-frame-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kglab-space-lg) var(--kglab-space-2xl);
+  color: var(--kglab-color-text-muted);
+}
+
+.kglab-preview-frame-note {
+  margin: 0;
+}
+
+.kglab-canvas-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kglab-space-lg);
+}
+
+.kglab-canvas-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kglab-space-sm);
+}

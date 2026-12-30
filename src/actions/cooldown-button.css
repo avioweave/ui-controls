@@ -1,0 +1,169 @@
+.kglab-cooldown-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--kglab-size-4xl);
+  height: var(--kglab-size-4xl);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-2xl);
+  background: var(--kglab-color-surface);
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+  transition:
+    border-color var(--kglab-duration-sm) var(--kglab-ease-standard),
+    background var(--kglab-duration-sm) var(--kglab-ease-standard),
+    scale var(--kglab-duration-2xs) var(--kglab-ease-standard);
+}
+@media (hover: hover) {
+  .kglab-cooldown-button:hover:not(:disabled) {
+    border-color: var(--kglab-color-border-hover);
+    background: var(--kglab-color-surface-hover);
+  }
+}
+
+.kglab-cooldown-button:active:not(:disabled) {
+  scale: var(--kglab-scale-in-sm);
+}
+
+.kglab-cooldown-button:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}
+
+.kglab-cooldown-button:disabled {
+  opacity: var(--kglab-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.kglab-cooldown-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--kglab-layer-base);
+  background: var(--kglab-color-overlay);
+  pointer-events: none;
+  clip-path: inset(0 0 0 0);
+}
+
+.kglab-cooldown-overlay-sweep {
+  clip-path: polygon(
+    50% 50%,
+    50% 0%,
+    100% 0%,
+    100% 100%,
+    0% 100%,
+    0% 0%,
+    50% 0%
+  );
+}
+
+.kglab-cooldown-label {
+  position: relative;
+  z-index: var(--kglab-layer-raised);
+  font-size: var(--kglab-text-sm);
+  font-weight: var(--kglab-weight-semibold);
+  font-family: var(--kglab-font-code);
+}
+
+.kglab-cooldown-button--primary {
+  border-color: var(--kglab-color-primary-border);
+  background: var(--kglab-color-primary-bg);
+  color: var(--kglab-color-primary);
+}
+
+.kglab-cooldown-button--secondary {
+  border-color: var(--kglab-color-secondary-border);
+  background: var(--kglab-color-secondary-bg);
+  color: var(--kglab-color-secondary);
+}
+
+.kglab-cooldown-button--success {
+  border-color: var(--kglab-color-success);
+  background: var(--kglab-color-success-bg);
+}
+
+.kglab-cooldown-button--warning {
+  border-color: var(--kglab-color-warning);
+  background: var(--kglab-color-warning-bg);
+}
+
+.kglab-cooldown-button--danger {
+  border-color: var(--kglab-color-danger);
+  background: var(--kglab-color-danger-bg);
+  color: var(--kglab-color-danger-text);
+}
+
+.kglab-cooldown-button--info {
+  border-color: var(--kglab-color-info);
+  background: var(--kglab-color-info-bg);
+}
+
+.kglab-cooldown-button--neutral {
+  border-color: var(--kglab-color-border);
+  background: var(--kglab-color-surface);
+}
+
+.kglab-cooldown-front,
+.kglab-cooldown-back {
+  backface-visibility: hidden;
+  transition: transform var(--kglab-duration-xl) var(--kglab-ease-standard);
+}
+
+.kglab-cooldown-back {
+  position: absolute;
+  transform: rotateY(180deg);
+  font-size: var(--kglab-text-3xl);
+}
+
+.kglab-cooldown-button--flip {
+  perspective: 400px;
+}
+
+.kglab-cooldown-button--flip .kglab-cooldown-front {
+  transform: rotateY(180deg);
+}
+
+.kglab-cooldown-button--flip .kglab-cooldown-back {
+  transform: rotateY(0deg);
+}
+
+@keyframes kglab-cooldown-ready-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0
+      color-mix(in srgb, var(--kglab-color-accent) 40%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+.kglab-cooldown-button--ready:not(:disabled) {
+  animation: kglab-cooldown-ready-pulse var(--kglab-cycle-xl)
+    var(--kglab-ease-smooth) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-cooldown-button {
+    transition: none;
+  }
+
+  .kglab-cooldown-button--ready:not(:disabled) {
+    animation: none;
+  }
+
+  .kglab-cooldown-front,
+  .kglab-cooldown-back {
+    transition: none;
+  }
+
+  .kglab-cooldown-button--flip .kglab-cooldown-front {
+    transform: none;
+  }
+
+  .kglab-cooldown-button--flip .kglab-cooldown-back {
+    transform: rotateY(180deg);
+  }
+}

@@ -1,0 +1,100 @@
+.kglab-chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kglab-space-3xs);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: var(--kglab-space-sm);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-lg);
+  background: var(--kglab-color-panel);
+  font-size: var(--kglab-text-lg);
+  line-height: var(--kglab-leading-normal);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-chat-log {
+    scroll-behavior: auto;
+  }
+}
+
+.kglab-chat-entry {
+  display: flex;
+  gap: 0.4em;
+  padding: var(--kglab-space-2xs) var(--kglab-space-xs);
+  border-radius: var(--kglab-radius-sm);
+  animation: kglab-chat-slide-in var(--kglab-duration-md)
+    var(--kglab-ease-decelerate);
+}
+
+@keyframes kglab-chat-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--kglab-shift-sm));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-chat-entry {
+    animation: none;
+  }
+}
+@media (hover: hover) {
+  .kglab-chat-entry:hover {
+    background: var(--kglab-color-surface);
+  }
+}
+
+.kglab-chat-time {
+  flex-shrink: 0;
+  color: var(--kglab-color-text-muted);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  opacity: var(--kglab-opacity-muted);
+}
+
+.kglab-chat-author {
+  flex-shrink: 0;
+  font-weight: var(--kglab-weight-semibold);
+  color: var(--kglab-color-accent-on);
+}
+
+.kglab-chat-author::after {
+  content: ':';
+}
+
+.kglab-chat-text {
+  /* `anywhere` rather than the deprecated `word-break: break-word`, which per
+     CSS Text 3 §5.1 means exactly this *regardless of what `overflow-wrap`
+     says* - so a consumer could never override it. `anywhere` also counts its
+     soft wrap opportunities toward min-content, which is what lets this flex
+     item collapse without a `min-width: 0` beside it. */
+  overflow-wrap: anywhere;
+}
+
+.kglab-chat-entry-system {
+  justify-content: center;
+  font-style: italic;
+  color: var(--kglab-color-text-muted);
+}
+
+.kglab-chat-entry-system .kglab-chat-time {
+  opacity: var(--kglab-opacity-faint);
+}
+
+.kglab-chat-entry-success .kglab-chat-author {
+  color: var(--kglab-color-success-on);
+}
+
+.kglab-chat-entry-warning .kglab-chat-author {
+  color: var(--kglab-color-warning-on);
+}
+
+.kglab-chat-entry-danger .kglab-chat-author {
+  color: var(--kglab-color-danger-on);
+}
+
+.kglab-chat-entry-info .kglab-chat-author {
+  color: var(--kglab-color-info-on);
+}

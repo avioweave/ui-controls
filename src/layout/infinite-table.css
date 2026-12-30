@@ -1,0 +1,168 @@
+.kglab-infinite-table {
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-xl);
+  background: var(--kglab-color-panel-solid);
+  color: var(--kglab-color-text);
+}
+
+.kglab-infinite-table--disabled {
+  opacity: var(--kglab-opacity-disabled);
+  pointer-events: none;
+}
+
+.kglab-infinite-table-inner {
+  position: relative;
+  width: 100%;
+}
+
+.kglab-infinite-table-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--kglab-layer-raised);
+  display: flex;
+  background: var(--kglab-color-surface-raised);
+  border-bottom: var(--kglab-border-hairline) solid var(--kglab-color-border);
+}
+
+.kglab-infinite-table-header-cell {
+  padding: var(--kglab-space-sm) var(--kglab-space-lg);
+  font-weight: var(--kglab-weight-semibold);
+  font-size: var(--kglab-text-md);
+  text-transform: uppercase;
+  letter-spacing: var(--kglab-tracking-wide);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 0 0 auto;
+}
+
+.kglab-infinite-table-body {
+  position: relative;
+}
+
+.kglab-infinite-table-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  border-bottom: var(--kglab-border-hairline) solid
+    var(--kglab-color-border-subtle);
+}
+@media (hover: hover) {
+  .kglab-infinite-table-row:hover {
+    background: var(--kglab-color-highlight);
+  }
+}
+
+.kglab-infinite-table-cell {
+  padding: var(--kglab-space-sm) var(--kglab-space-lg);
+  font-size: var(--kglab-text-lg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 0 0 auto;
+}
+
+.kglab-infinite-table-loading-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--kglab-text-md);
+  color: var(--kglab-color-text-muted);
+}
+
+@keyframes kglab-infinite-table-pulse {
+  0%,
+  100% {
+    opacity: var(--kglab-opacity-faint);
+  }
+  50% {
+    opacity: var(--kglab-opacity-strong);
+  }
+}
+
+.kglab-infinite-table-skeleton {
+  display: flex;
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.kglab-infinite-table-skeleton-cell {
+  padding: var(--kglab-space-sm) var(--kglab-space-lg);
+  flex: 0 0 auto;
+}
+
+.kglab-infinite-table-skeleton-bar {
+  height: 0.875em;
+  border-radius: var(--kglab-radius-sm);
+  background: var(--kglab-color-border-subtle);
+  animation: kglab-infinite-table-pulse var(--kglab-cycle-lg)
+    var(--kglab-ease-smooth) infinite;
+}
+
+.kglab-infinite-table-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--kglab-space-6xl);
+  font-size: var(--kglab-text-lg);
+  color: var(--kglab-color-text-muted);
+}
+
+.kglab-infinite-table-error {
+  display: flex;
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.kglab-infinite-table-error-content {
+  display: flex;
+  align-items: center;
+  gap: var(--kglab-space-sm);
+  padding: var(--kglab-space-sm) var(--kglab-space-lg);
+  font-size: var(--kglab-text-lg);
+  color: var(--kglab-color-danger);
+}
+
+.kglab-infinite-table-error-placeholder {
+  padding: var(--kglab-space-sm) var(--kglab-space-lg);
+}
+
+.kglab-infinite-table-retry {
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-sm);
+  background: transparent;
+  color: inherit;
+  padding: var(--kglab-space-3xs) var(--kglab-space-sm);
+  font-size: var(--kglab-text-sm);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+  .kglab-infinite-table-retry:hover {
+    background: var(--kglab-color-highlight-strong);
+  }
+}
+
+.kglab-infinite-table-retry:active {
+  scale: var(--kglab-scale-in-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-infinite-table-skeleton-bar {
+    animation: none;
+  }
+}
+
+.kglab-infinite-table-retry:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}

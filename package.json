@@ -1,0 +1,164 @@
+{
+  "name": "@avioweave/ui-controls",
+  "version": "0.1.0",
+  "description": "Browser-side game UI controls: action bars, radial menus, direction pads, HUD bars, inventory grids, dialogs, forms and more. React, MIT, ported from Kognabo.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/avioweave/ui-controls.git"
+  },
+  "homepage": "https://github.com/avioweave/ui-controls",
+  "bugs": {
+    "url": "https://github.com/avioweave/ui-controls/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "**/*.css.js",
+    "**/*.css.cjs"
+  ],
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./actions": {
+      "types": "./dist/actions/index.d.ts",
+      "import": "./dist/actions/index.js",
+      "require": "./dist/actions/index.cjs"
+    },
+    "./analysis": {
+      "types": "./dist/analysis/index.d.ts",
+      "import": "./dist/analysis/index.js",
+      "require": "./dist/analysis/index.cjs"
+    },
+    "./app": {
+      "types": "./dist/app/index.d.ts",
+      "import": "./dist/app/index.js",
+      "require": "./dist/app/index.cjs"
+    },
+    "./audio": {
+      "types": "./dist/audio/index.d.ts",
+      "import": "./dist/audio/index.js",
+      "require": "./dist/audio/index.cjs"
+    },
+    "./dialog": {
+      "types": "./dist/dialog/index.d.ts",
+      "import": "./dist/dialog/index.js",
+      "require": "./dist/dialog/index.cjs"
+    },
+    "./display": {
+      "types": "./dist/display/index.d.ts",
+      "import": "./dist/display/index.js",
+      "require": "./dist/display/index.cjs"
+    },
+    "./form": {
+      "types": "./dist/form/index.d.ts",
+      "import": "./dist/form/index.js",
+      "require": "./dist/form/index.cjs"
+    },
+    "./graphics": {
+      "types": "./dist/graphics/index.d.ts",
+      "import": "./dist/graphics/index.js",
+      "require": "./dist/graphics/index.cjs"
+    },
+    "./hooks": {
+      "types": "./dist/hooks/index.d.ts",
+      "import": "./dist/hooks/index.js",
+      "require": "./dist/hooks/index.cjs"
+    },
+    "./i18n": {
+      "types": "./dist/i18n/index.d.ts",
+      "import": "./dist/i18n/index.js",
+      "require": "./dist/i18n/index.cjs"
+    },
+    "./layout": {
+      "types": "./dist/layout/index.d.ts",
+      "import": "./dist/layout/index.js",
+      "require": "./dist/layout/index.cjs"
+    },
+    "./location": {
+      "types": "./dist/location/index.d.ts",
+      "import": "./dist/location/index.js",
+      "require": "./dist/location/index.cjs"
+    },
+    "./navigation": {
+      "types": "./dist/navigation/index.d.ts",
+      "import": "./dist/navigation/index.js",
+      "require": "./dist/navigation/index.cjs"
+    },
+    "./storage": {
+      "types": "./dist/storage/index.d.ts",
+      "import": "./dist/storage/index.js",
+      "require": "./dist/storage/index.cjs"
+    },
+    "./utils": {
+      "types": "./dist/utils/index.d.ts",
+      "import": "./dist/utils/index.js",
+      "require": "./dist/utils/index.cjs"
+    },
+    "./styles.css": "./dist/index.css",
+    "./actions/styles.css": "./dist/actions/index.css",
+    "./analysis/styles.css": "./dist/analysis/index.css",
+    "./app/styles.css": "./dist/app/index.css",
+    "./audio/styles.css": "./dist/audio/index.css",
+    "./dialog/styles.css": "./dist/dialog/index.css",
+    "./display/styles.css": "./dist/display/index.css",
+    "./form/styles.css": "./dist/form/index.css",
+    "./graphics/styles.css": "./dist/graphics/index.css",
+    "./i18n/styles.css": "./dist/i18n/index.css",
+    "./layout/styles.css": "./dist/layout/index.css",
+    "./navigation/styles.css": "./dist/navigation/index.css"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "cross-env NODE_OPTIONS=--localstorage-file=.vitest-localstorage.db vitest run --project=units --project=units-mocking",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint src"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-router-dom": "^7.18.2",
+    "three": "^0.185.1 || ^0.186.0"
+  },
+  "peerDependenciesMeta": {
+    "react-router-dom": {
+      "optional": true
+    },
+    "three": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.6",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@types/three": "^0.185.4",
+    "@typescript-eslint/eslint-plugin": "^8.67.0",
+    "@typescript-eslint/parser": "^8.67.0",
+    "@vitest/coverage-v8": "^4.1.11",
+    "cross-env": "^10.1.0",
+    "eslint": "^10.9.0",
+    "globals": "^17.11.0",
+    "jsdom": "^30.0.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-router-dom": "^7.18.2",
+    "three": "^0.186.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.11",
+    "vitest-axe": "^0.1.0"
+  }
+}

@@ -1,0 +1,51 @@
+.kglab-skeleton {
+  background: var(--kglab-color-surface);
+  border-radius: var(--kglab-radius-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.kglab-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: var(--kglab-layer-raised);
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--kglab-color-border-subtle) 50%,
+    transparent 100%
+  );
+  animation: kglab-skeleton-shimmer var(--kglab-cycle-lg)
+    var(--kglab-ease-smooth) infinite;
+}
+
+@keyframes kglab-skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-skeleton::after {
+    animation: none;
+    background: var(--kglab-color-border-subtle);
+  }
+}
+
+.kglab-skeleton-text {
+  border-radius: var(--kglab-radius-sm);
+}
+
+.kglab-skeleton-circle {
+  border-radius: var(--kglab-radius-circle);
+}
+
+.kglab-skeleton-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kglab-space-md);
+}

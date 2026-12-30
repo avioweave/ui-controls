@@ -1,0 +1,110 @@
+.kglab-tab-bar {
+  position: relative;
+  display: flex;
+  gap: var(--kglab-space-3xs);
+  border-bottom: var(--kglab-border-thick) solid
+    var(--kglab-color-border-subtle);
+  padding: 0;
+  margin: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.kglab-tab-bar-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kglab-space-xs);
+  padding: var(--kglab-space-sm) var(--kglab-space-lg);
+  border: none;
+  background: none;
+  color: var(--kglab-color-text-muted);
+  font: inherit;
+  font-size: var(--kglab-text-lg);
+  font-weight: var(--kglab-weight-medium);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  white-space: nowrap;
+  transition:
+    color var(--kglab-duration-sm) var(--kglab-ease-standard),
+    background var(--kglab-duration-sm) var(--kglab-ease-standard),
+    scale var(--kglab-duration-2xs) var(--kglab-ease-standard);
+}
+@media (hover: hover) {
+  .kglab-tab-bar-tab:hover {
+    color: var(--kglab-color-text);
+    background: var(--kglab-color-surface);
+  }
+}
+
+.kglab-tab-bar-tab:active {
+  scale: var(--kglab-scale-in-sm);
+}
+
+.kglab-tab-bar-tab:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-inset);
+  border-radius: var(--kglab-radius-sm);
+}
+
+.kglab-tab-bar-tab[aria-selected='true'] {
+  color: var(--kglab-color-primary);
+}
+
+/* The current tab is a colour and a 2px bar, and forced colours takes both:
+   the tint is overridden and the indicator's background goes to Canvas. Say
+   the same thing in the system palette. */
+@media (forced-colors: active) {
+  .kglab-tab-bar-tab[aria-selected='true'] {
+    color: Highlight;
+  }
+
+  .kglab-tab-bar-indicator {
+    background: Highlight;
+  }
+}
+
+.kglab-tab-bar-indicator {
+  position: absolute;
+  bottom: 0;
+  height: 2px;
+  background: var(--kglab-color-primary);
+  /* 999px on a 2px box clamps to fully rounded ends — a pill, top corners
+     only, that stays a pill if the indicator ever gets taller. */
+  border-radius: var(--kglab-radius-pill) var(--kglab-radius-pill) 0 0;
+  transition:
+    inset-inline-start var(--kglab-duration-lg) var(--kglab-ease-standard),
+    inline-size var(--kglab-duration-lg) var(--kglab-ease-standard);
+}
+
+.kglab-tab-bar-tab:disabled {
+  opacity: var(--kglab-opacity-disabled);
+  cursor: not-allowed;
+}
+@media (hover: hover) {
+  .kglab-tab-bar-tab:disabled:hover {
+    color: var(--kglab-color-text-muted);
+    background: none;
+  }
+}
+
+.kglab-tab-bar-icon {
+  font-size: var(--kglab-text-xl);
+}
+
+.kglab-tab-bar-badge {
+  font-size: var(--kglab-text-sm);
+  font-weight: var(--kglab-weight-semibold);
+  padding: 0 var(--kglab-space-xs);
+  border-radius: var(--kglab-radius-pill);
+  background: var(--kglab-color-primary-bg);
+  color: var(--kglab-color-primary);
+  line-height: var(--kglab-leading-normal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-tab-bar-tab,
+  .kglab-tab-bar-indicator {
+    transition: none;
+  }
+}

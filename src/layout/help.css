@@ -1,0 +1,55 @@
+.kglab-metric-grid {
+  display: grid;
+  gap: var(--kglab-space-2xl);
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.kglab-metric-grid,
+.kglab-metric-grid > * {
+  min-width: 0;
+}
+
+.kglab-metric {
+  display: grid;
+  gap: var(--kglab-space-xs);
+  padding: var(--kglab-space-xl) var(--kglab-space-2xl);
+  border-radius: var(--kglab-radius-2xl);
+  background: var(--kglab-color-surface);
+}
+
+.kglab-metric span {
+  font-size: var(--kglab-text-md);
+  color: var(--kglab-color-text-subtle);
+}
+
+.kglab-metric strong {
+  overflow-wrap: anywhere;
+}
+
+.kglab-metric-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kglab-space-md);
+}
+
+.kglab-metric-value-normal {
+  color: inherit;
+}
+
+.kglab-metric-value-warning {
+  color: var(--kglab-color-accent);
+}
+
+.kglab-metric-value-danger {
+  color: var(--kglab-color-danger-text);
+}
+
+.kglab-metric-help-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--kglab-size-md);
+  height: var(--kglab-size-md);
+  flex-shrink: 0;
+}

@@ -1,0 +1,171 @@
+.kglab-toast-region {
+  /* Consumers raise the stack above a sticky bottom bar by setting
+     --kglab-toast-offset on any ancestor. Safe-area keeps it clear of a
+     phone's home indicator. */
+  --kglab-toast-edge: calc(
+    1rem + var(--kglab-toast-offset, 0px) + env(safe-area-inset-bottom, 0px)
+  );
+  position: fixed;
+  inset-block-end: var(--kglab-toast-edge);
+  inset-inline-end: 1rem;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--kglab-space-sm);
+  z-index: var(--kglab-layer-toast);
+  pointer-events: none;
+  max-height: 100vh;
+  max-width: min(24rem, calc(100vw - 2rem));
+}
+
+.kglab-toast-region-top {
+  --kglab-toast-edge: calc(
+    1rem + var(--kglab-toast-offset, 0px) + env(safe-area-inset-top, 0px)
+  );
+  inset-block-end: auto;
+  inset-block-start: var(--kglab-toast-edge);
+  flex-direction: column;
+}
+
+.kglab-toast-region-start {
+  inset-inline-end: auto;
+  inset-inline-start: 1rem;
+}
+
+.kglab-toast-region-center {
+  inset-inline: 0;
+  margin-inline: auto;
+  align-items: center;
+}
+
+.kglab-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kglab-space-sm);
+  padding: var(--kglab-space-md) var(--kglab-space-xl);
+  border-radius: var(--kglab-radius-lg);
+  font-size: var(--kglab-text-lg);
+  line-height: var(--kglab-leading-normal);
+  pointer-events: auto;
+  box-shadow: var(--kglab-elevation-md) var(--kglab-color-shadow-heavy);
+  animation: kglab-toast-enter var(--kglab-duration-md)
+    var(--kglab-ease-decelerate);
+  transform-origin: center;
+}
+
+.kglab-toast-exiting {
+  animation: kglab-toast-exit var(--kglab-duration-md)
+    var(--kglab-ease-accelerate) forwards;
+  transform-origin: center;
+}
+
+.kglab-toast-icon {
+  flex-shrink: 0;
+  font-size: var(--kglab-text-xl);
+  line-height: var(--kglab-leading-normal);
+}
+
+.kglab-toast-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.kglab-toast-dismiss {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  opacity: var(--kglab-opacity-muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  padding: 0;
+  font-size: var(--kglab-text-xl);
+  line-height: var(--kglab-leading-none);
+}
+@media (hover: hover) {
+  .kglab-toast-dismiss:hover {
+    opacity: 1;
+  }
+}
+
+.kglab-toast-dismiss:active {
+  scale: var(--kglab-scale-in-sm);
+}
+
+.kglab-toast-dismiss:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+  opacity: 1;
+}
+
+.kglab-toast-success {
+  background: var(--kglab-color-success-surface);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-success-border);
+  color: var(--kglab-color-success-on);
+}
+
+.kglab-toast-warning {
+  background: var(--kglab-color-warning-surface);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-warning-border);
+  color: var(--kglab-color-warning-on);
+}
+
+.kglab-toast-danger {
+  background: var(--kglab-color-danger-surface);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-danger-border);
+  color: var(--kglab-color-danger-on);
+}
+
+.kglab-toast-info {
+  background: var(--kglab-color-info-surface);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-info-border);
+  color: var(--kglab-color-info-on);
+}
+
+.kglab-toast-neutral {
+  background: var(--kglab-color-neutral-surface);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-neutral-border);
+  color: var(--kglab-color-neutral-on);
+}
+
+@keyframes kglab-toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--kglab-shift-md)) scale(var(--kglab-scale-in-sm));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes kglab-toast-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--kglab-shift-sm)))
+      scale(var(--kglab-scale-in-sm));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-toast {
+    animation: none;
+  }
+
+  .kglab-toast-exiting {
+    animation: kglab-toast-fade-exit var(--kglab-duration-sm)
+      var(--kglab-ease-accelerate) forwards;
+  }
+}
+
+@keyframes kglab-toast-fade-exit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

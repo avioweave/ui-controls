@@ -1,0 +1,112 @@
+.kglab-tooltip-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.kglab-tooltip {
+  position: absolute;
+  z-index: var(--kglab-layer-tooltip);
+  padding: var(--kglab-space-sm) var(--kglab-space-lg);
+  border-radius: var(--kglab-radius-xl);
+  background: var(--kglab-color-panel-solid);
+  color: var(--kglab-color-text);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  box-shadow: var(--kglab-elevation-lg) var(--kglab-color-shadow-heavy);
+  font-size: var(--kglab-text-md);
+  line-height: var(--kglab-leading-normal);
+  /* Bounded and wrapping, like the popover and the context menu.
+
+     The tooltip is on `--kglab-layer-tooltip` with `translateX(-50%)` and no
+     pointer events, so nothing downstream constrains it and nothing can reach
+     it: an unbounded `nowrap` tooltip carrying one long sentence lays out as a
+     single line wider than the viewport, hanging off both edges with no way to
+     scroll to either end. `resolveAutoPlacement` cannot help either - it
+     compares the *anchor's* rect against the viewport, which says nothing
+     about a box several times the viewport's width. */
+  max-inline-size: 20rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--kglab-duration-xs) var(--kglab-ease-standard);
+}
+
+.kglab-tooltip-visible {
+  opacity: 1;
+}
+
+/* Placement: top */
+.kglab-tooltip-top {
+  bottom: calc(100% + 6px);
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+}
+
+:dir(rtl) .kglab-tooltip-top {
+  transform: translateX(50%);
+}
+
+/* Placement: bottom */
+.kglab-tooltip-bottom {
+  top: calc(100% + 6px);
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+}
+
+:dir(rtl) .kglab-tooltip-bottom {
+  transform: translateX(50%);
+}
+
+/* Placement: left */
+.kglab-tooltip-left {
+  inset-inline-end: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Placement: right */
+.kglab-tooltip-right {
+  inset-inline-start: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.kglab-tooltip-variant-primary {
+  background: var(--kglab-color-primary-surface);
+  color: var(--kglab-color-primary-on);
+  border-color: var(--kglab-color-primary-border);
+}
+
+.kglab-tooltip-variant-secondary {
+  background: var(--kglab-color-secondary-surface);
+  color: var(--kglab-color-secondary-on);
+  border-color: var(--kglab-color-secondary-border);
+}
+
+.kglab-tooltip-variant-success {
+  background: var(--kglab-color-success-surface);
+  color: var(--kglab-color-success-on);
+  border-color: var(--kglab-color-success-border);
+}
+
+.kglab-tooltip-variant-warning {
+  background: var(--kglab-color-warning-surface);
+  color: var(--kglab-color-warning-on);
+  border-color: var(--kglab-color-warning-border);
+}
+
+.kglab-tooltip-variant-danger {
+  background: var(--kglab-color-danger-surface);
+  color: var(--kglab-color-danger-on);
+  border-color: var(--kglab-color-danger-border);
+}
+
+.kglab-tooltip-variant-info {
+  background: var(--kglab-color-info-surface);
+  color: var(--kglab-color-info-on);
+  border-color: var(--kglab-color-info-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-tooltip {
+    transition: none;
+  }
+}

@@ -1,0 +1,119 @@
+.kglab-timeline-scrubber {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kglab-space-xs);
+  width: 100%;
+}
+
+.kglab-timeline-scrubber-track {
+  position: relative;
+  height: 0.5rem;
+  border-radius: var(--kglab-radius-pill);
+  background: var(--kglab-color-surface);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  /* iOS never fires `contextmenu`, so the handler that cancels the platform menu
+     everywhere else cannot stop the callout a held press raises here. */
+  -webkit-touch-callout: none;
+}
+
+/* Hit expander: the bar paints 8px tall; WCAG 2.5.8 wants 24px of target. */
+.kglab-timeline-scrubber-track::before {
+  content: '';
+  position: absolute;
+  inset-block: -8px;
+  inset-inline: 0;
+  z-index: var(--kglab-layer-base);
+}
+
+.kglab-timeline-scrubber-track:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}
+
+.kglab-timeline-scrubber--disabled .kglab-timeline-scrubber-track {
+  cursor: not-allowed;
+  opacity: var(--kglab-opacity-disabled);
+}
+
+.kglab-timeline-scrubber-buffered,
+.kglab-timeline-scrubber-played {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.kglab-timeline-scrubber-buffered {
+  background: var(--kglab-color-border);
+}
+
+.kglab-timeline-scrubber-played {
+  background: var(--kglab-color-accent);
+}
+
+.kglab-timeline-scrubber-marker {
+  position: absolute;
+  top: -0.15rem;
+  bottom: -0.15rem;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: var(--kglab-radius-pill);
+  background: var(--kglab-color-text);
+  pointer-events: none;
+}
+
+.kglab-timeline-scrubber-head {
+  position: absolute;
+  top: 50%;
+  width: var(--kglab-size-2xs);
+  height: var(--kglab-size-2xs);
+  margin-left: -0.425rem;
+  border-radius: var(--kglab-radius-pill);
+  transform: translateY(-50%);
+  background: var(--kglab-color-accent);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  pointer-events: none;
+  transition: transform var(--kglab-duration-xs) var(--kglab-ease-standard);
+}
+
+.kglab-timeline-scrubber--scrubbing .kglab-timeline-scrubber-head {
+  transform: translateY(-50%) scale(var(--kglab-scale-up-lg));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-timeline-scrubber-head {
+    transition: none;
+  }
+}
+
+.kglab-timeline-scrubber-preview {
+  position: absolute;
+  bottom: calc(100% + 0.6rem);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kglab-space-xs);
+  max-width: 12rem;
+  padding: var(--kglab-space-2xs) var(--kglab-space-sm);
+  border-radius: var(--kglab-radius-md);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  background: var(--kglab-color-surface-raised);
+  color: inherit;
+  font-size: var(--kglab-text-md);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.kglab-timeline-scrubber-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--kglab-text-sm);
+  font-variant-numeric: tabular-nums;
+  opacity: var(--kglab-opacity-strong);
+}

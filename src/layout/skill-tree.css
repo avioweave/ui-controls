@@ -1,0 +1,118 @@
+.kglab-skill-tree {
+  --kglab-skill-node-size: 64px;
+  --kglab-skill-gap: 3rem;
+
+  position: relative;
+  display: inline-block;
+}
+
+.kglab-skill-tree-edges {
+  position: absolute;
+  inset: 0;
+  z-index: var(--kglab-layer-base);
+  pointer-events: none;
+}
+
+.kglab-skill-tree-edge {
+  stroke: var(--kglab-color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.kglab-skill-tree-edge-dimmed {
+  stroke: var(--kglab-color-border);
+  opacity: var(--kglab-opacity-faint);
+}
+
+.kglab-skill-tree-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kglab-space-2xs);
+  width: var(--kglab-skill-node-size);
+  height: var(--kglab-skill-node-size);
+  border-radius: var(--kglab-radius-xl);
+  border: var(--kglab-border-thick) solid var(--kglab-color-border);
+  background: var(--kglab-color-surface);
+  color: var(--kglab-color-text);
+  font-size: var(--kglab-text-2xs);
+  font-weight: var(--kglab-weight-semibold);
+  cursor: default;
+  outline: none;
+  padding: 0;
+  transition:
+    box-shadow var(--kglab-duration-md) var(--kglab-ease-standard),
+    border-color var(--kglab-duration-md) var(--kglab-ease-standard),
+    opacity var(--kglab-duration-md) var(--kglab-ease-standard);
+}
+
+.kglab-skill-tree-node:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}
+
+.kglab-skill-tree-node-icon {
+  font-size: var(--kglab-text-3xl);
+  line-height: var(--kglab-leading-none);
+}
+
+.kglab-skill-tree-node-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: calc(var(--kglab-skill-node-size) - 8px);
+  text-align: center;
+}
+
+.kglab-skill-tree-node-active {
+  border-color: var(--kglab-color-success);
+  background: var(--kglab-color-surface);
+  box-shadow: var(--kglab-glow-md) var(--kglab-color-success);
+}
+
+.kglab-skill-tree-node-unlocked {
+  border-color: var(--kglab-color-accent);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+  .kglab-skill-tree-node-unlocked:hover {
+    box-shadow: var(--kglab-glow-md) var(--kglab-color-accent);
+  }
+}
+
+.kglab-skill-tree-node-unlocked:active {
+  scale: var(--kglab-scale-in-sm);
+}
+
+.kglab-skill-tree-node-locked {
+  opacity: var(--kglab-opacity-disabled);
+  border-color: var(--kglab-color-border);
+}
+
+@keyframes kglab-skill-node-glow {
+  0%,
+  100% {
+    box-shadow: var(--kglab-glow-md) var(--kglab-color-success);
+  }
+  50% {
+    box-shadow: var(--kglab-glow-xl) var(--kglab-color-success);
+  }
+}
+
+.kglab-skill-tree-node-active {
+  animation: kglab-skill-node-glow var(--kglab-cycle-xl)
+    var(--kglab-ease-smooth) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-skill-tree-node-active {
+    animation: none;
+  }
+
+  .kglab-skill-tree-node {
+    transition: none;
+  }
+}

@@ -1,0 +1,141 @@
+.kglab-quick-time-prompt {
+  display: inline-flex;
+  padding: var(--kglab-space-sm);
+  border-radius: var(--kglab-radius-2xl);
+  background: var(--kglab-color-overlay);
+}
+
+.kglab-quick-time-prompt-target {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kglab-space-sm);
+  align-items: stretch;
+  min-width: 12rem;
+  padding: var(--kglab-space-md) var(--kglab-space-xl);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-xl);
+  background: var(--kglab-color-surface);
+  color: var(--kglab-color-text);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    border-color var(--kglab-duration-sm) var(--kglab-ease-standard),
+    background var(--kglab-duration-sm) var(--kglab-ease-standard);
+}
+
+.kglab-quick-time-prompt-target:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}
+
+.kglab-quick-time-prompt-target:disabled {
+  opacity: var(--kglab-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.kglab-quick-time-prompt-label {
+  font-size: var(--kglab-text-sm);
+  font-weight: var(--kglab-weight-semibold);
+  font-family: var(--kglab-font-code);
+  letter-spacing: var(--kglab-tracking-wide);
+  text-transform: uppercase;
+  color: var(--kglab-color-text-muted);
+}
+
+.kglab-quick-time-prompt-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  padding: var(--kglab-space-2xs) var(--kglab-space-sm);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-md);
+  background: var(--kglab-color-surface-hover);
+  font-size: var(--kglab-text-xl);
+  font-weight: var(--kglab-weight-bold);
+  font-family: var(--kglab-font-code);
+  text-transform: uppercase;
+}
+
+.kglab-quick-time-prompt-track {
+  display: block;
+  overflow: hidden;
+  height: 4px;
+  border-radius: var(--kglab-radius-pill);
+  background: var(--kglab-color-border-subtle);
+}
+
+.kglab-quick-time-prompt-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--kglab-color-accent);
+  transition: width var(--kglab-duration-2xs) var(--kglab-ease-linear);
+}
+
+.kglab-quick-time-prompt--active .kglab-quick-time-prompt-label {
+  color: var(--kglab-color-text);
+}
+
+/* The prompt is live and counting. The label brightens and the key ring takes
+   the accent; forced colours drops the label back to body text and the ring
+   back to the resting border, which is the prompt at rest. */
+@media (forced-colors: active) {
+  .kglab-quick-time-prompt--active .kglab-quick-time-prompt-label {
+    color: Highlight;
+  }
+
+  .kglab-quick-time-prompt--active .kglab-quick-time-prompt-key {
+    border-color: Highlight;
+    color: Highlight;
+  }
+}
+
+.kglab-quick-time-prompt--active .kglab-quick-time-prompt-key {
+  border-color: var(--kglab-color-accent);
+  animation: kglab-qtp-pulse var(--kglab-cycle-sm) var(--kglab-ease-smooth)
+    infinite alternate;
+  transform-origin: center;
+}
+
+.kglab-quick-time-prompt--success .kglab-quick-time-prompt-fill {
+  background: var(--kglab-color-success);
+}
+
+.kglab-quick-time-prompt--success .kglab-quick-time-prompt-key {
+  border-color: var(--kglab-color-success);
+  background: var(--kglab-color-success);
+  color: var(--kglab-color-surface);
+}
+
+.kglab-quick-time-prompt--fail .kglab-quick-time-prompt-fill {
+  background: var(--kglab-color-danger);
+}
+
+.kglab-quick-time-prompt--fail .kglab-quick-time-prompt-key {
+  border-color: var(--kglab-color-danger);
+  background: var(--kglab-color-danger);
+  color: var(--kglab-color-surface);
+}
+
+.kglab-quick-time-prompt--warning .kglab-quick-time-prompt-fill {
+  background: var(--kglab-color-warning);
+}
+
+@keyframes kglab-qtp-pulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(var(--kglab-scale-up-sm));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-quick-time-prompt-target,
+  .kglab-quick-time-prompt-fill,
+  .kglab-quick-time-prompt--active .kglab-quick-time-prompt-key {
+    transition: none;
+    animation: none;
+  }
+}

@@ -1,0 +1,113 @@
+.kglab-hold-progress {
+  display: inline-flex;
+  padding: var(--kglab-space-sm);
+  border-radius: var(--kglab-radius-2xl);
+  background: var(--kglab-color-overlay);
+}
+
+.kglab-hold-progress-target {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kglab-space-sm);
+  align-items: stretch;
+  min-width: 12rem;
+  padding: var(--kglab-space-md) var(--kglab-space-xl);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-xl);
+  background: var(--kglab-color-surface);
+  color: var(--kglab-color-text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  /* The prompt is held, not dragged; without this a pointer-down that drifts a pixel
+     starts a text selection and the browser stops sending pointer events. */
+  user-select: none;
+  /* iOS never fires `contextmenu`, so the handler that cancels the platform menu
+     everywhere else cannot stop the callout a held press raises here. */
+  -webkit-touch-callout: none;
+  touch-action: none;
+  transition:
+    border-color var(--kglab-duration-sm) var(--kglab-ease-standard),
+    background var(--kglab-duration-sm) var(--kglab-ease-standard);
+}
+
+.kglab-hold-progress--disabled {
+  opacity: var(--kglab-opacity-disabled);
+  cursor: not-allowed;
+}
+@media (hover: hover) {
+  .kglab-hold-progress-target:hover:not(:disabled) {
+    border-color: var(--kglab-color-border-hover);
+    background: var(--kglab-color-surface-hover);
+  }
+}
+
+.kglab-hold-progress-target:active:not(:disabled) {
+  background: var(--kglab-color-surface-active);
+}
+
+.kglab-hold-progress-target:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}
+
+.kglab-hold-progress-target:disabled {
+  opacity: var(--kglab-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.kglab-hold-progress-prompt {
+  font-size: var(--kglab-text-sm);
+  font-weight: var(--kglab-weight-semibold);
+  font-family: var(--kglab-font-code);
+  letter-spacing: var(--kglab-tracking-wide);
+  text-transform: uppercase;
+  color: var(--kglab-color-text-muted);
+}
+
+.kglab-hold-progress-track {
+  display: block;
+  overflow: hidden;
+  height: 4px;
+  border-radius: var(--kglab-radius-pill);
+  background: var(--kglab-color-border-subtle);
+}
+
+.kglab-hold-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--kglab-color-accent);
+  /* Matches the tick interval, so the bar reads as continuous rather than stepped. */
+  transition: width var(--kglab-duration-2xs) var(--kglab-ease-linear);
+}
+
+.kglab-hold-progress--holding .kglab-hold-progress-prompt {
+  color: var(--kglab-color-text);
+}
+
+.kglab-hold-progress--complete .kglab-hold-progress-fill {
+  background: var(--kglab-color-success);
+}
+
+.kglab-hold-progress--primary .kglab-hold-progress-fill {
+  background: var(--kglab-color-primary);
+}
+
+.kglab-hold-progress--success .kglab-hold-progress-fill {
+  background: var(--kglab-color-success);
+}
+
+.kglab-hold-progress--warning .kglab-hold-progress-fill {
+  background: var(--kglab-color-warning);
+}
+
+.kglab-hold-progress--danger .kglab-hold-progress-fill {
+  background: var(--kglab-color-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-hold-progress-target,
+  .kglab-hold-progress-fill {
+    transition: none;
+  }
+}

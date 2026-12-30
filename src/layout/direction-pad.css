@@ -1,0 +1,147 @@
+.kglab-direction-pad {
+  display: grid;
+  gap: var(--kglab-space-md);
+  justify-items: center;
+}
+
+.kglab-direction-pad-label,
+.kglab-direction-pad-hint {
+  color: var(--kglab-color-text-muted);
+  text-align: center;
+}
+
+.kglab-direction-pad-hint {
+  max-width: 12rem;
+  font-size: var(--kglab-text-md);
+}
+
+.kglab-direction-pad-surface {
+  position: relative;
+  width: 8.5rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-pill);
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      var(--kglab-color-accent-soft),
+      transparent 42%
+    ),
+    linear-gradient(
+      to bottom,
+      var(--kglab-color-panel-solid),
+      var(--kglab-color-panel)
+    );
+  box-shadow:
+    inset 0 1px 0 var(--kglab-color-highlight),
+    var(--kglab-elevation-2xl) var(--kglab-color-shadow-heavy);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  /* iOS never fires `contextmenu`, so the handler that cancels the platform menu
+     everywhere else cannot stop the callout a held press raises here. */
+  -webkit-touch-callout: none;
+}
+
+.kglab-direction-pad-surface:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}
+
+.kglab-direction-pad-surface.is-active {
+  border-color: var(--kglab-color-border-hover);
+  cursor: grabbing;
+}
+
+/* The pad acknowledging the drag. `cursor` survives forced colours; the border
+   that carries the acknowledgement does not. */
+@media (forced-colors: active) {
+  .kglab-direction-pad-surface.is-active {
+    border-color: Highlight;
+  }
+}
+
+/* `is-disabled` predates the package-scoped convention and stays in the DOM so
+   consumer stylesheets keep matching; the scoped class is the one to target. */
+.kglab-direction-pad-surface--disabled,
+.kglab-direction-pad-surface.is-disabled {
+  opacity: var(--kglab-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.kglab-direction-pad-grid {
+  position: absolute;
+  inset: 0;
+  z-index: var(--kglab-layer-base);
+  /* Ruling only. It is aria-hidden and covers the whole drag surface, so every
+     press on the pad lands on it - and the pad has no other way of being
+     worked. */
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      to bottom,
+      var(--kglab-color-border-subtle) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to right,
+      var(--kglab-color-border-subtle) 1px,
+      transparent 1px
+    );
+  background-size: 50% 50%;
+}
+
+.kglab-direction-pad-grid::before,
+.kglab-direction-pad-grid::after {
+  content: '';
+  position: absolute;
+  background: var(--kglab-color-border-subtle);
+}
+
+.kglab-direction-pad-grid::before {
+  left: 50%;
+  top: 14%;
+  bottom: 14%;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+.kglab-direction-pad-grid::after {
+  top: 50%;
+  left: 14%;
+  right: 14%;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.kglab-direction-pad-thumb {
+  position: absolute;
+  left: calc(50% - 1.1rem);
+  top: calc(50% - 1.1rem);
+  width: var(--kglab-size-2xl);
+  height: var(--kglab-size-2xl);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border-hover);
+  border-radius: var(--kglab-radius-pill);
+  background:
+    radial-gradient(
+      circle at 35% 35%,
+      var(--kglab-color-highlight-gloss),
+      transparent 40%
+    ),
+    linear-gradient(
+      to bottom,
+      var(--kglab-color-accent),
+      var(--kglab-color-warning)
+    );
+  box-shadow:
+    inset 0 1px 0 var(--kglab-color-highlight-strong),
+    var(--kglab-elevation-xl) var(--kglab-color-shadow-heavy);
+  transition: transform var(--kglab-duration-2xs) var(--kglab-ease-linear);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-direction-pad-thumb {
+    transition: none;
+  }
+}

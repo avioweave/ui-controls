@@ -1,0 +1,59 @@
+.kglab-flip-card {
+  --kglab-flip-card-duration: var(--kglab-duration-xl);
+  display: inline-block;
+  perspective: 1000px;
+  border-radius: var(--kglab-radius-lg);
+}
+
+.kglab-flip-card--interactive {
+  cursor: pointer;
+}
+
+.kglab-flip-card--interactive:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}
+
+.kglab-flip-card--disabled {
+  cursor: not-allowed;
+  opacity: var(--kglab-opacity-disabled);
+}
+
+.kglab-flip-card-inner {
+  position: relative;
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform var(--kglab-flip-card-duration) var(--kglab-ease-smooth);
+}
+
+/*
+ * Both faces occupy the same grid cell, so the card sizes to its tallest side
+ * and neither face reflows during the turn.
+ */
+.kglab-flip-card-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.kglab-flip-card--horizontal .kglab-flip-card-face--back {
+  transform: rotateY(180deg);
+}
+
+.kglab-flip-card--vertical .kglab-flip-card-face--back {
+  transform: rotateX(180deg);
+}
+
+.kglab-flip-card--horizontal.kglab-flip-card--flipped .kglab-flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.kglab-flip-card--vertical.kglab-flip-card--flipped .kglab-flip-card-inner {
+  transform: rotateX(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-flip-card-inner {
+    transition: none;
+  }
+}

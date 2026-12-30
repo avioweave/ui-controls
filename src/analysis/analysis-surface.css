@@ -1,0 +1,182 @@
+.kglab-chart-frame {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  margin: var(--kglab-space-2xl) 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.kglab-chart-frame canvas {
+  display: block;
+  pointer-events: none;
+}
+
+.kglab-test-input-block {
+  margin-block-start: var(--kglab-space-sm);
+}
+
+.kglab-test-input-note {
+  color: var(--kglab-color-text-muted);
+  margin-block-start: var(--kglab-space-sm);
+}
+
+.kglab-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--kglab-space-2xl);
+}
+
+.kglab-panel-title {
+  margin: 0;
+}
+
+.kglab-progress-stack {
+  display: grid;
+  gap: var(--kglab-space-sm);
+  margin-block-start: var(--kglab-space-2xl);
+}
+
+.kglab-progress-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kglab-space-xl);
+  align-items: center;
+  color: var(--kglab-color-text-muted);
+  /* The counts and the ETA sit side by side and both tick while a job runs.
+     Declared on the row so every figure in it inherits one decision. */
+  font-variant-numeric: tabular-nums;
+}
+
+.kglab-progress-track {
+  width: 100%;
+  height: 14px;
+  overflow: hidden;
+  border-radius: var(--kglab-radius-pill);
+  background: var(--kglab-color-surface);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+}
+
+.kglab-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    to right,
+    var(--kglab-color-accent),
+    var(--kglab-color-info)
+  );
+  transition: width var(--kglab-duration-lg) var(--kglab-ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-progress-fill {
+    transition: none;
+  }
+}
+
+.kglab-test-tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kglab-space-lg);
+}
+
+.kglab-test-tab {
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-pill);
+  background: var(--kglab-color-surface);
+  color: inherit;
+  padding: var(--kglab-space-lg) var(--kglab-space-2xl);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color var(--kglab-duration-sm) var(--kglab-ease-standard),
+    background var(--kglab-duration-sm) var(--kglab-ease-standard),
+    scale var(--kglab-duration-2xs) var(--kglab-ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-test-tab {
+    transition: none;
+  }
+}
+@media (hover: hover) {
+  .kglab-test-tab:hover:not(.is-active) {
+    background: var(--kglab-color-surface-hover);
+  }
+}
+
+.kglab-test-tab:active {
+  scale: var(--kglab-scale-in-sm);
+}
+
+.kglab-test-tab.is-active {
+  border-color: var(--kglab-color-border-hover);
+  background: var(--kglab-color-surface-hover);
+}
+
+/* Which panel is showing. The border shift is a hover-weight border and the
+   fill a surface tint; forced colours flattens both back to the resting tab. */
+@media (forced-colors: active) {
+  .kglab-test-tab.is-active {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+.kglab-tabbed-panel {
+  display: grid;
+  gap: var(--kglab-space-2xl);
+  min-width: 0;
+}
+
+.kglab-tabbed-panel-body {
+  display: grid;
+  gap: var(--kglab-space-2xl);
+  min-width: 0;
+}
+
+.kglab-assessment-panel {
+  display: grid;
+  gap: var(--kglab-space-lg);
+  margin-block-start: var(--kglab-space-2xl);
+}
+
+.kglab-assessment-card {
+  display: grid;
+  gap: var(--kglab-space-xs);
+  padding: var(--kglab-space-xl) var(--kglab-space-2xl);
+  border-radius: var(--kglab-radius-2xl);
+  border: var(--kglab-border-hairline) solid transparent;
+  background: var(--kglab-color-surface);
+}
+
+.kglab-assessment-good {
+  border-color: var(--kglab-color-success);
+  background: var(--kglab-color-success-bg);
+}
+
+.kglab-assessment-watch {
+  border-color: var(--kglab-color-warning);
+  background: var(--kglab-color-warning-bg);
+}
+
+.kglab-assessment-bad {
+  border-color: var(--kglab-color-danger);
+  background: var(--kglab-color-danger-bg);
+}
+
+.kglab-code-block {
+  padding: var(--kglab-space-2xl);
+  border-radius: var(--kglab-radius-2xl);
+  max-width: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--kglab-color-code-bg);
+  color: var(--kglab-color-code-text);
+}
+
+.kglab-test-tab:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}

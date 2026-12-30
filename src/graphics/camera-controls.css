@@ -1,0 +1,109 @@
+.kglab-camera-controls {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--kglab-space-sm);
+  padding: var(--kglab-space-lg);
+  background: var(--kglab-color-panel);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-xl);
+  cursor: grab;
+  user-select: none;
+  /* iOS never fires `contextmenu`, so the handler that cancels the platform menu
+     everywhere else cannot stop the callout a held press raises here. */
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+.kglab-camera-controls.is-dragging {
+  cursor: grabbing;
+}
+
+.kglab-camera-controls--disabled {
+  opacity: var(--kglab-opacity-disabled);
+  pointer-events: none;
+}
+
+.kglab-camera-controls-orbit,
+.kglab-camera-controls-pan {
+  display: flex;
+  align-items: center;
+  gap: var(--kglab-space-2xs);
+}
+
+.kglab-camera-controls-tilt,
+.kglab-camera-controls-pan-vert {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--kglab-space-3xs);
+}
+
+.kglab-camera-controls-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--kglab-size-xl);
+  height: var(--kglab-size-xl);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-md);
+  background: var(--kglab-color-surface);
+  color: var(--kglab-color-text);
+  font-size: var(--kglab-text-lg);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background var(--kglab-duration-xs) var(--kglab-ease-standard);
+}
+@media (hover: hover) {
+  .kglab-camera-controls-btn:hover:not(:disabled):not([aria-disabled='true']) {
+    background: var(--kglab-color-surface-hover);
+  }
+}
+
+.kglab-camera-controls-btn:active:not(:disabled):not([aria-disabled='true']) {
+  background: var(--kglab-color-surface-raised);
+}
+
+.kglab-camera-controls-btn:disabled,
+.kglab-camera-controls-btn[aria-disabled='true'] {
+  opacity: var(--kglab-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.kglab-camera-controls-readout {
+  font-family: var(--kglab-font-code);
+  font-size: var(--kglab-text-xs);
+  color: var(--kglab-color-text-muted);
+  text-align: center;
+  min-width: 64px;
+}
+
+.kglab-camera-controls-zoom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kglab-space-sm);
+}
+
+.kglab-camera-controls-zoom-label {
+  font-family: var(--kglab-font-code);
+  font-size: var(--kglab-text-sm);
+  color: var(--kglab-color-text-muted);
+  min-width: 40px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-camera-controls-btn {
+    transition: none;
+  }
+}
+
+.kglab-camera-controls-reset {
+  font-size: var(--kglab-text-xl);
+}
+
+.kglab-camera-controls-btn:focus-visible,
+.kglab-camera-controls-reset:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}

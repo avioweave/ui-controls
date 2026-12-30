@@ -1,0 +1,11 @@
+export function isLocalDevelopmentHostname(hostname: string) {
+  return (
+    hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '::1'
+  );
+}
+
+export function getLabEnvironmentLabel(hostname: string) {
+  return isLocalDevelopmentHostname(hostname)
+    ? 'Local Dev Lab'
+    : 'Public Dev Lab';
+}

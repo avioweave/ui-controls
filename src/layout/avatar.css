@@ -1,0 +1,100 @@
+.kglab-avatar {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.kglab-avatar-sm {
+  width: var(--kglab-size-xl);
+  height: var(--kglab-size-xl);
+}
+
+.kglab-avatar-md {
+  width: var(--kglab-size-4xl);
+  height: var(--kglab-size-4xl);
+}
+
+.kglab-avatar-lg {
+  width: var(--kglab-size-6xl);
+  height: var(--kglab-size-6xl);
+}
+
+.kglab-avatar-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--kglab-radius-circle);
+  overflow: hidden;
+  border: var(--kglab-border-thick) solid var(--kglab-color-border);
+  background: var(--kglab-color-surface);
+  display: grid;
+  place-items: center;
+  transition: border-color var(--kglab-duration-md) var(--kglab-ease-standard);
+}
+@media (hover: hover) {
+  .kglab-avatar:hover .kglab-avatar-frame {
+    border-color: var(--kglab-color-border-hover);
+  }
+}
+
+.kglab-avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kglab-avatar-fallback {
+  font-size: 1.2em;
+  font-weight: var(--kglab-weight-bold);
+  color: var(--kglab-color-text-muted);
+  user-select: none;
+}
+
+.kglab-avatar-status {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  width: 25%;
+  height: 25%;
+  min-width: 0.5rem;
+  min-height: 0.5rem;
+  border-radius: var(--kglab-radius-circle);
+  border: var(--kglab-border-thick) solid var(--kglab-color-panel-solid);
+}
+
+@keyframes kglab-avatar-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--kglab-color-success);
+  }
+  50% {
+    box-shadow: 0 0 0 3px transparent;
+  }
+}
+
+.kglab-avatar-status-online {
+  background: var(--kglab-color-success);
+  animation: kglab-avatar-pulse var(--kglab-cycle-xl) var(--kglab-ease-smooth)
+    infinite;
+}
+
+.kglab-avatar-status-away {
+  background: var(--kglab-color-warning);
+}
+
+.kglab-avatar-status-busy {
+  background: var(--kglab-color-danger);
+}
+
+.kglab-avatar-status-offline {
+  background: var(--kglab-color-text-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-avatar-frame {
+    transition: none;
+  }
+
+  .kglab-avatar-status-online {
+    animation: none;
+  }
+}

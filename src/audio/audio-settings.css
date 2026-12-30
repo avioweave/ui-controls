@@ -1,0 +1,108 @@
+.kglab-audio-settings {
+  display: grid;
+  gap: var(--kglab-space-xl);
+  padding: var(--kglab-space-2xl);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-3xl);
+  background: var(--kglab-color-surface);
+}
+
+.kglab-audio-settings-header {
+  display: grid;
+  gap: var(--kglab-space-xs);
+}
+
+.kglab-audio-settings-title {
+  margin: 0;
+  font-size: var(--kglab-text-xl);
+}
+
+.kglab-audio-settings-copy,
+.kglab-audio-settings-summary {
+  margin: 0;
+  color: var(--kglab-color-text-muted);
+  font-size: var(--kglab-text-lg);
+  line-height: var(--kglab-leading-normal);
+}
+
+.kglab-audio-settings-master {
+  padding-bottom: var(--kglab-space-xl);
+  border-bottom: var(--kglab-border-hairline) solid var(--kglab-color-border);
+}
+
+.kglab-audio-settings-master .kglab-audio-settings-toggle-label {
+  font-size: var(--kglab-text-xl);
+  letter-spacing: var(--kglab-tracking-normal);
+}
+
+.kglab-audio-settings-grid {
+  display: grid;
+  gap: var(--kglab-space-lg);
+}
+
+.kglab-audio-settings-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--kglab-space-xl);
+  align-items: end;
+}
+
+.kglab-audio-settings-toggle {
+  display: grid;
+  gap: var(--kglab-space-xs);
+  min-width: 0;
+}
+
+.kglab-audio-settings-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kglab-space-md);
+  font-weight: var(--kglab-weight-bold);
+}
+
+.kglab-audio-settings-toggle-label input {
+  margin: 0;
+}
+
+.kglab-audio-settings-hint {
+  color: var(--kglab-color-text-muted);
+  font-size: var(--kglab-text-md);
+  line-height: var(--kglab-leading-normal);
+}
+
+.kglab-audio-settings-volume {
+  display: grid;
+  gap: var(--kglab-space-xs);
+  justify-items: end;
+}
+
+.kglab-audio-settings-volume-label {
+  color: var(--kglab-color-text-muted);
+  font-size: var(--kglab-text-sm);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--kglab-tracking-wide);
+  text-transform: uppercase;
+}
+
+.kglab-audio-settings-volume input {
+  width: 8rem;
+}
+
+@media (max-width: 640px) {
+  .kglab-audio-settings-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kglab-audio-settings-volume {
+    justify-items: start;
+  }
+}
+
+.kglab-audio-settings-checkbox {
+  accent-color: var(--kglab-color-accent);
+}
+
+.kglab-audio-settings-checkbox:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}

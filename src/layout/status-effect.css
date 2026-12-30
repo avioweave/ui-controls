@@ -1,0 +1,105 @@
+@keyframes kglab-status-effect-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(var(--kglab-scale-in-lg));
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.kglab-status-effect {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--kglab-size-2xl);
+  height: var(--kglab-size-2xl);
+  border-radius: var(--kglab-radius-md);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  background: var(--kglab-color-surface);
+  font-size: var(--kglab-text-2xl);
+  line-height: var(--kglab-leading-none);
+  animation: kglab-status-effect-pop-in var(--kglab-duration-md)
+    var(--kglab-ease-decelerate);
+  transform-origin: center;
+}
+
+.kglab-status-effect-buff {
+  border-color: var(--kglab-color-success);
+  background: var(--kglab-color-success-bg);
+}
+
+.kglab-status-effect-debuff {
+  border-color: var(--kglab-color-danger);
+  background: var(--kglab-color-danger-bg);
+}
+
+.kglab-status-effect-neutral {
+  border-color: var(--kglab-color-border);
+}
+
+.kglab-status-effect-stacks {
+  position: absolute;
+  inset-block-start: -0.3rem;
+  inset-inline-end: -0.3rem;
+  min-width: 1rem;
+  height: 1rem;
+  border-radius: var(--kglab-radius-lg);
+  background: var(--kglab-color-accent);
+  color: var(--kglab-color-background);
+  font-size: var(--kglab-text-2xs);
+  font-weight: var(--kglab-weight-bold);
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  place-items: center;
+  line-height: var(--kglab-leading-none);
+  padding-inline: var(--kglab-space-3xs);
+  animation: kglab-stacks-pop var(--kglab-duration-sm)
+    var(--kglab-ease-decelerate);
+  transform-origin: center;
+}
+
+/*
+ * Physical `left` beside the physical `translateX`, on purpose.
+ *
+ * The anchor and the shift have to agree about which way round the world is.
+ * A logical `inset-inline-start: 50%` here puts the badge's inline-end edge on
+ * the centre line under RTL and the translate then carries it the same way
+ * again, so it lands a full width clear of the icon it counts down. Both
+ * halves physical is the centring that needs no `:dir(rtl)` rule at all -
+ * the centre is the centre either way round.
+ */
+.kglab-status-effect-duration {
+  position: absolute;
+  inset-block-end: -0.15rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--kglab-text-2xs);
+  font-weight: var(--kglab-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--kglab-color-text-muted);
+  white-space: nowrap;
+}
+
+.kglab-status-effect-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kglab-space-sm);
+}
+
+@keyframes kglab-stacks-pop {
+  from {
+    transform: scale(var(--kglab-scale-in-lg));
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-status-effect,
+  .kglab-status-effect-stacks {
+    animation: none;
+  }
+}

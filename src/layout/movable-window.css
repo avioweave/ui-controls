@@ -1,0 +1,122 @@
+.kglab-movable-window {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 8rem;
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-lg);
+  background: var(--kglab-color-panel-solid);
+  color: var(--kglab-color-text);
+  box-shadow: var(--kglab-elevation-lg) var(--kglab-color-shadow-heavy);
+  overflow: hidden;
+}
+
+.kglab-movable-window--dragging {
+  /* Lifted while dragged so it clears its neighbours, and unclickable so the
+     pointer keeps hitting the surfaces underneath rather than this one. */
+  z-index: var(--kglab-layer-raised);
+  box-shadow: var(--kglab-elevation-xl) var(--kglab-color-shadow-heavy);
+  user-select: none;
+}
+
+.kglab-movable-window--disabled {
+  opacity: var(--kglab-opacity-disabled);
+}
+
+.kglab-movable-window-title-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--kglab-space-sm);
+  padding: var(--kglab-space-2xs) var(--kglab-space-2xs) var(--kglab-space-2xs)
+    var(--kglab-space-md);
+  background: var(--kglab-color-surface-raised);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  /* iOS never fires `contextmenu`, so the handler that cancels the platform menu
+     everywhere else cannot stop the callout a held press raises here. */
+  -webkit-touch-callout: none;
+}
+
+.kglab-movable-window--dragging .kglab-movable-window-title-bar {
+  cursor: grabbing;
+}
+
+.kglab-movable-window--disabled .kglab-movable-window-title-bar {
+  cursor: not-allowed;
+}
+
+.kglab-movable-window-title {
+  flex: 1 1 auto;
+  border-radius: var(--kglab-radius-sm);
+  font-weight: var(--kglab-weight-semibold);
+  font-size: var(--kglab-text-lg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kglab-movable-window-title:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}
+
+.kglab-movable-window-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--kglab-space-3xs);
+}
+
+.kglab-movable-window-title[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+.kglab-movable-window-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--kglab-size-md);
+  height: var(--kglab-size-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--kglab-radius-sm);
+  background: transparent;
+  color: inherit;
+  font-size: var(--kglab-text-sm);
+  line-height: var(--kglab-leading-none);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+  .kglab-movable-window-button:hover:not(:disabled) {
+    background: var(--kglab-color-highlight-strong);
+  }
+}
+
+.kglab-movable-window-button:active:not(:disabled) {
+  scale: var(--kglab-scale-in-sm);
+}
+@media (hover: hover) {
+  .kglab-movable-window-button--close:hover:not(:disabled) {
+    background: var(--kglab-color-danger-surface);
+    color: var(--kglab-color-danger-on);
+  }
+}
+
+.kglab-movable-window-button:disabled {
+  cursor: not-allowed;
+  opacity: var(--kglab-opacity-disabled);
+}
+
+.kglab-movable-window-button:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-inset);
+}
+
+.kglab-movable-window-body {
+  padding: var(--kglab-space-lg);
+  overflow: auto;
+  overscroll-behavior: contain;
+}

@@ -1,0 +1,96 @@
+.kglab-audio-transport {
+  display: grid;
+  gap: var(--kglab-space-md);
+  padding: var(--kglab-space-lg) var(--kglab-space-2xl);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-3xl);
+  background: var(--kglab-color-surface);
+}
+
+.kglab-audio-transport-title {
+  margin: 0;
+  font-weight: var(--kglab-weight-bold);
+  font-size: var(--kglab-text-xl);
+  overflow-wrap: anywhere;
+}
+
+.kglab-audio-transport-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kglab-space-md);
+}
+
+.kglab-audio-transport-time {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--kglab-space-xs);
+  color: var(--kglab-color-text-muted);
+  font-size: var(--kglab-text-md);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+.kglab-audio-transport-separator {
+  opacity: var(--kglab-opacity-dim);
+}
+
+.kglab-audio-transport-progress {
+  flex: 1 1 8rem;
+  min-width: 6rem;
+}
+
+.kglab-audio-transport-seek {
+  width: 100%;
+}
+
+.kglab-audio-transport-volume {
+  display: grid;
+  gap: var(--kglab-space-2xs);
+  justify-items: end;
+}
+
+.kglab-audio-transport-volume-label {
+  color: var(--kglab-color-text-muted);
+  font-size: var(--kglab-text-sm);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--kglab-tracking-wide);
+  text-transform: uppercase;
+}
+
+.kglab-audio-transport-volume input {
+  width: 7rem;
+}
+
+.kglab-audio-transport-status {
+  margin: 0;
+  font-size: var(--kglab-text-lg);
+  line-height: var(--kglab-leading-normal);
+}
+
+.kglab-audio-transport-status:empty {
+  display: none;
+}
+
+.kglab-audio-transport-status-info {
+  color: var(--kglab-color-text-muted);
+}
+
+.kglab-audio-transport-status-warning {
+  color: var(--kglab-color-warning);
+}
+
+.kglab-audio-transport-status-danger {
+  color: var(--kglab-color-danger-text);
+}
+
+@media (max-width: 640px) {
+  .kglab-audio-transport-progress {
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .kglab-audio-transport-volume {
+    justify-items: start;
+  }
+}

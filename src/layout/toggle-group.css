@@ -1,0 +1,107 @@
+.kglab-toggle-group {
+  position: relative;
+  display: inline-flex;
+  gap: 0;
+  padding: var(--kglab-space-2xs);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-pill);
+  background: var(--kglab-color-surface);
+}
+
+.kglab-toggle-group-btn {
+  position: relative;
+  z-index: var(--kglab-layer-raised);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kglab-space-xs);
+  padding: var(--kglab-space-xs) var(--kglab-space-lg);
+  border: none;
+  border-radius: var(--kglab-radius-pill);
+  background: none;
+  color: var(--kglab-color-text-muted);
+  font: inherit;
+  font-size: var(--kglab-text-md);
+  font-weight: var(--kglab-weight-medium);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  white-space: nowrap;
+  transition:
+    color var(--kglab-duration-sm) var(--kglab-ease-standard),
+    opacity var(--kglab-duration-sm) var(--kglab-ease-standard),
+    scale var(--kglab-duration-2xs) var(--kglab-ease-standard);
+}
+@media (hover: hover) {
+  .kglab-toggle-group-btn:hover {
+    color: var(--kglab-color-text);
+  }
+}
+
+.kglab-toggle-group-btn:active {
+  scale: var(--kglab-scale-in-sm);
+}
+
+.kglab-toggle-group-btn:focus-visible {
+  outline: var(--kglab-border-focus) solid var(--kglab-color-focus-ring);
+  outline-offset: var(--kglab-focus-ring-offset);
+}
+
+.kglab-toggle-group-btn[aria-pressed='true'] {
+  color: var(--kglab-color-accent-text);
+}
+
+/* The pressed segment is a text tint sitting on a soft-accent pill, and both
+   are colour. Under forced colours the pill becomes the selection block and
+   the label the colour that is guaranteed to read on it. */
+@media (forced-colors: active) {
+  .kglab-toggle-group-btn[aria-pressed='true'] {
+    color: HighlightText;
+  }
+
+  .kglab-toggle-group-indicator {
+    background: Highlight;
+    border-color: Highlight;
+  }
+}
+
+.kglab-toggle-group-btn:disabled {
+  opacity: var(--kglab-opacity-disabled);
+  cursor: not-allowed;
+}
+@media (hover: hover) {
+  .kglab-toggle-group-btn:disabled:hover {
+    color: var(--kglab-color-text-muted);
+  }
+}
+
+.kglab-toggle-group-indicator {
+  position: absolute;
+  top: 0.2rem;
+  bottom: 0.2rem;
+  border-radius: var(--kglab-radius-pill);
+  background: var(--kglab-color-accent-soft);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border-hover);
+  transition:
+    inset-inline-start var(--kglab-duration-md) var(--kglab-ease-standard),
+    inline-size var(--kglab-duration-md) var(--kglab-ease-standard);
+}
+
+.kglab-toggle-group-icon {
+  font-size: 0.9em;
+}
+
+.kglab-toggle-group--sm .kglab-toggle-group-btn {
+  padding: var(--kglab-space-2xs) var(--kglab-space-md);
+  font-size: var(--kglab-text-sm);
+}
+
+.kglab-toggle-group--lg .kglab-toggle-group-btn {
+  padding: var(--kglab-space-sm) var(--kglab-space-2xl);
+  font-size: var(--kglab-text-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-toggle-group-btn,
+  .kglab-toggle-group-indicator {
+    transition: none;
+  }
+}

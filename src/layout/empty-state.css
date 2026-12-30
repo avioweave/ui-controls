@@ -1,0 +1,51 @@
+@keyframes kglab-empty-state-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--kglab-shift-sm));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kglab-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kglab-space-md);
+  padding: var(--kglab-space-6xl) var(--kglab-space-2xl);
+  text-align: center;
+  color: var(--kglab-color-text-muted);
+  animation: kglab-empty-state-fade-in var(--kglab-duration-lg)
+    var(--kglab-ease-decelerate);
+}
+
+.kglab-empty-state-icon {
+  font-size: var(--kglab-text-6xl);
+  opacity: var(--kglab-opacity-muted);
+}
+
+.kglab-empty-state-title {
+  font-size: var(--kglab-text-xl);
+  font-weight: var(--kglab-weight-medium);
+  color: var(--kglab-color-text);
+  margin: 0;
+}
+
+.kglab-empty-state-description {
+  font-size: var(--kglab-text-lg);
+  line-height: var(--kglab-leading-normal);
+  max-width: 24rem;
+}
+
+.kglab-empty-state-action {
+  margin-block-start: var(--kglab-space-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-empty-state {
+    animation: none;
+  }
+}

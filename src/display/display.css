@@ -1,0 +1,460 @@
+/* Shared instrument styling */
+
+:root {
+  --kglab-instrument-size: 200px;
+}
+
+/* === Altimeter === */
+
+.kglab-altimeter {
+  display: inline-block;
+  width: var(--kglab-instrument-size);
+  height: var(--kglab-instrument-size);
+}
+
+.kglab-altimeter--disabled {
+  opacity: var(--kglab-opacity-disabled);
+  pointer-events: none;
+}
+
+.kglab-altimeter-dial {
+  width: 100%;
+  height: 100%;
+}
+
+.kglab-altimeter-bezel {
+  fill: var(--kglab-color-instrument-bezel);
+  stroke: var(--kglab-color-instrument-bezel-edge);
+  stroke-width: var(--kglab-instrument-stroke-md);
+}
+
+.kglab-altimeter-face {
+  fill: var(--kglab-color-instrument-face);
+}
+
+.kglab-altimeter-tick-major {
+  stroke: var(--kglab-color-instrument-marking);
+  stroke-width: var(--kglab-instrument-stroke-md);
+}
+
+.kglab-altimeter-tick-minor {
+  stroke: var(--kglab-color-instrument-marking-muted);
+  stroke-width: var(--kglab-instrument-stroke-sm);
+}
+
+.kglab-altimeter-tick-label {
+  fill: var(--kglab-color-instrument-marking);
+  font-size: 12px;
+  font-family: var(--kglab-font-instrument);
+}
+
+.kglab-altimeter-kollsman-bg {
+  fill: var(--kglab-color-instrument-inset);
+  stroke: var(--kglab-color-instrument-inset-edge);
+  stroke-width: var(--kglab-instrument-stroke-xs);
+}
+
+.kglab-altimeter-kollsman {
+  fill: var(--kglab-color-instrument-marking);
+  font-size: 9px;
+  font-family: var(--kglab-font-instrument-numeric);
+}
+
+.kglab-altimeter-unit {
+  fill: var(--kglab-color-instrument-marking);
+  font-size: 10px;
+  font-family: var(--kglab-font-instrument);
+}
+
+.kglab-altimeter-needle {
+  fill: var(--kglab-color-instrument-marking);
+}
+
+.kglab-altimeter-needle--ten-thousands {
+  fill: var(--kglab-color-instrument-needle-minor);
+}
+
+.kglab-altimeter-needle--thousands {
+  fill: var(--kglab-color-instrument-marking);
+}
+
+.kglab-altimeter-needle--hundreds {
+  fill: var(--kglab-color-instrument-marking-strong);
+}
+
+.kglab-altimeter-hub {
+  fill: var(--kglab-color-instrument-hub);
+  stroke: var(--kglab-color-instrument-inset-edge);
+  stroke-width: var(--kglab-instrument-stroke-sm);
+}
+
+/* === Airspeed Indicator === */
+
+.kglab-airspeed {
+  display: inline-block;
+  width: var(--kglab-instrument-size);
+  height: var(--kglab-instrument-size);
+}
+
+.kglab-airspeed--disabled {
+  opacity: var(--kglab-opacity-disabled);
+  pointer-events: none;
+}
+
+.kglab-airspeed-dial {
+  width: 100%;
+  height: 100%;
+}
+
+.kglab-airspeed-bezel {
+  fill: var(--kglab-color-instrument-bezel);
+  stroke: var(--kglab-color-instrument-bezel-edge);
+  stroke-width: var(--kglab-instrument-stroke-md);
+}
+
+.kglab-airspeed-face {
+  fill: var(--kglab-color-instrument-face);
+}
+
+.kglab-airspeed-arc {
+  fill: none;
+  stroke-width: var(--kglab-instrument-arc-width);
+  stroke-linecap: round;
+}
+
+.kglab-airspeed-arc--green {
+  stroke: var(--kglab-color-instrument-arc-green);
+}
+
+.kglab-airspeed-arc--white {
+  stroke: var(--kglab-color-instrument-arc-white);
+}
+
+.kglab-airspeed-arc--yellow {
+  stroke: var(--kglab-color-instrument-arc-yellow);
+}
+
+.kglab-airspeed-arc--red {
+  stroke: var(--kglab-color-instrument-arc-red);
+}
+
+.kglab-airspeed-tick-major {
+  stroke: var(--kglab-color-instrument-marking);
+  stroke-width: var(--kglab-instrument-stroke-md);
+}
+
+.kglab-airspeed-tick-minor {
+  stroke: var(--kglab-color-instrument-marking-muted);
+  stroke-width: var(--kglab-instrument-stroke-sm);
+}
+
+.kglab-airspeed-tick-label {
+  fill: var(--kglab-color-instrument-marking);
+  font-size: 11px;
+  font-family: var(--kglab-font-instrument);
+}
+
+.kglab-airspeed-unit {
+  fill: var(--kglab-color-instrument-marking);
+  font-size: 10px;
+  font-family: var(--kglab-font-instrument);
+}
+
+.kglab-airspeed-needle {
+  fill: var(--kglab-color-instrument-marking-strong);
+}
+
+.kglab-airspeed-hub {
+  fill: var(--kglab-color-instrument-hub);
+  stroke: var(--kglab-color-instrument-inset-edge);
+  stroke-width: var(--kglab-instrument-stroke-sm);
+}
+
+/* === Attitude Indicator === */
+
+.kglab-attitude {
+  display: inline-block;
+  width: var(--kglab-instrument-size);
+  height: var(--kglab-instrument-size);
+}
+
+.kglab-attitude--disabled {
+  opacity: var(--kglab-opacity-disabled);
+  pointer-events: none;
+}
+
+.kglab-attitude-dial {
+  width: 100%;
+  height: 100%;
+}
+
+.kglab-attitude-bezel {
+  fill: var(--kglab-color-instrument-bezel);
+  stroke: var(--kglab-color-instrument-bezel-edge);
+  stroke-width: var(--kglab-instrument-stroke-md);
+}
+
+.kglab-attitude-sky {
+  fill: var(--kglab-color-instrument-sky);
+}
+
+.kglab-attitude-ground {
+  fill: var(--kglab-color-instrument-ground);
+}
+
+.kglab-attitude-horizon {
+  stroke: var(--kglab-color-instrument-marking-strong);
+  stroke-width: var(--kglab-instrument-stroke-md);
+}
+
+.kglab-attitude-pitch-line {
+  stroke: var(--kglab-color-instrument-marking-strong);
+  stroke-width: var(--kglab-instrument-stroke-sm);
+}
+
+.kglab-attitude-pitch-label {
+  fill: var(--kglab-color-instrument-marking-strong);
+  font-size: 8px;
+  font-family: var(--kglab-font-instrument);
+}
+
+.kglab-attitude-bank-tick {
+  stroke: var(--kglab-color-instrument-marking);
+  stroke-width: var(--kglab-instrument-stroke-md);
+}
+
+.kglab-attitude-bank-pointer {
+  fill: var(--kglab-color-instrument-marking-strong);
+}
+
+.kglab-attitude-wing {
+  stroke: var(--kglab-color-instrument-index);
+  stroke-width: var(--kglab-instrument-stroke-lg);
+  stroke-linecap: round;
+}
+
+.kglab-attitude-center-dot {
+  fill: var(--kglab-color-instrument-index);
+}
+
+/* === Heading Indicator === */
+
+.kglab-heading {
+  display: inline-block;
+  width: var(--kglab-instrument-size);
+  height: var(--kglab-instrument-size);
+}
+
+.kglab-heading--disabled {
+  opacity: var(--kglab-opacity-disabled);
+  pointer-events: none;
+}
+
+.kglab-heading-dial {
+  width: 100%;
+  height: 100%;
+}
+
+.kglab-heading-bezel {
+  fill: var(--kglab-color-instrument-bezel);
+  stroke: var(--kglab-color-instrument-bezel-edge);
+  stroke-width: var(--kglab-instrument-stroke-md);
+}
+
+.kglab-heading-face {
+  fill: var(--kglab-color-instrument-face);
+}
+
+.kglab-heading-tick-major {
+  stroke: var(--kglab-color-instrument-marking);
+  stroke-width: var(--kglab-instrument-stroke-md);
+}
+
+.kglab-heading-tick-minor {
+  stroke: var(--kglab-color-instrument-marking-muted);
+  stroke-width: var(--kglab-instrument-stroke-sm);
+}
+
+.kglab-heading-tick-label {
+  fill: var(--kglab-color-instrument-marking);
+  font-size: 11px;
+  font-family: var(--kglab-font-instrument);
+}
+
+.kglab-heading-cardinal {
+  fill: var(--kglab-color-instrument-marking-strong);
+  font-size: 14px;
+  font-weight: var(--kglab-weight-bold);
+  font-family: var(--kglab-font-instrument);
+}
+
+.kglab-heading-lubber {
+  fill: var(--kglab-color-instrument-index);
+}
+
+.kglab-heading-bug {
+  fill: var(--kglab-color-instrument-bug);
+}
+
+.kglab-heading-crosshair {
+  stroke: var(--kglab-color-instrument-index);
+  stroke-width: var(--kglab-instrument-stroke-md);
+}
+
+/* === Vertical Speed Indicator === */
+
+.kglab-vsi {
+  display: inline-block;
+  width: var(--kglab-instrument-size);
+  height: var(--kglab-instrument-size);
+}
+
+.kglab-vsi--disabled {
+  opacity: var(--kglab-opacity-disabled);
+  pointer-events: none;
+}
+
+.kglab-vsi-dial {
+  width: 100%;
+  height: 100%;
+}
+
+.kglab-vsi-bezel {
+  fill: var(--kglab-color-instrument-bezel);
+  stroke: var(--kglab-color-instrument-bezel-edge);
+  stroke-width: var(--kglab-instrument-stroke-md);
+}
+
+.kglab-vsi-face {
+  fill: var(--kglab-color-instrument-face);
+}
+
+.kglab-vsi-tick-major {
+  stroke: var(--kglab-color-instrument-marking);
+  stroke-width: var(--kglab-instrument-stroke-md);
+}
+
+.kglab-vsi-tick-minor {
+  stroke: var(--kglab-color-instrument-marking-muted);
+  stroke-width: var(--kglab-instrument-stroke-sm);
+}
+
+.kglab-vsi-tick-label {
+  fill: var(--kglab-color-instrument-marking);
+  font-size: 11px;
+  font-family: var(--kglab-font-instrument);
+}
+
+.kglab-vsi-unit {
+  fill: var(--kglab-color-instrument-marking-muted);
+  font-size: 8px;
+  font-family: var(--kglab-font-instrument);
+}
+
+.kglab-vsi-up-label,
+.kglab-vsi-down-label {
+  fill: var(--kglab-color-instrument-marking);
+  font-size: 10px;
+  font-family: var(--kglab-font-instrument);
+}
+
+.kglab-vsi-needle {
+  fill: var(--kglab-color-instrument-marking-strong);
+}
+
+.kglab-vsi-hub {
+  fill: var(--kglab-color-instrument-hub);
+  stroke: var(--kglab-color-instrument-inset-edge);
+  stroke-width: var(--kglab-instrument-stroke-sm);
+}
+
+/* === Turn Coordinator === */
+
+.kglab-turn {
+  display: inline-block;
+  width: var(--kglab-instrument-size);
+  height: var(--kglab-instrument-size);
+}
+
+.kglab-turn--disabled {
+  opacity: var(--kglab-opacity-disabled);
+  pointer-events: none;
+}
+
+.kglab-turn-dial {
+  width: 100%;
+  height: 100%;
+}
+
+.kglab-turn-bezel {
+  fill: var(--kglab-color-instrument-bezel);
+  stroke: var(--kglab-color-instrument-bezel-edge);
+  stroke-width: var(--kglab-instrument-stroke-md);
+}
+
+.kglab-turn-face {
+  fill: var(--kglab-color-instrument-face);
+}
+
+.kglab-turn-rate-mark {
+  stroke: var(--kglab-color-instrument-marking);
+  stroke-width: var(--kglab-instrument-stroke-md);
+}
+
+.kglab-turn-index {
+  fill: var(--kglab-color-instrument-index);
+}
+
+.kglab-turn-wing {
+  stroke: var(--kglab-color-instrument-marking-strong);
+  stroke-width: var(--kglab-instrument-stroke-lg);
+  stroke-linecap: round;
+}
+
+.kglab-turn-wingtip {
+  fill: var(--kglab-color-instrument-marking-strong);
+}
+
+.kglab-turn-fuselage {
+  fill: var(--kglab-color-instrument-marking-strong);
+}
+
+.kglab-turn-tail {
+  stroke: var(--kglab-color-instrument-marking-strong);
+  stroke-width: var(--kglab-instrument-stroke-md);
+}
+
+.kglab-turn-label {
+  fill: var(--kglab-color-instrument-marking);
+  font-size: 14px;
+  font-family: var(--kglab-font-instrument);
+}
+
+.kglab-turn-title {
+  fill: var(--kglab-color-instrument-marking-muted);
+  font-size: 7px;
+  font-family: var(--kglab-font-instrument);
+}
+
+.kglab-turn-no-pitch {
+  fill: var(--kglab-color-instrument-marking-muted);
+  font-size: 6px;
+  font-family: var(--kglab-font-instrument);
+}
+
+.kglab-turn-ball-tube {
+  fill: none;
+  stroke: var(--kglab-color-instrument-inset-edge);
+  stroke-width: var(--kglab-instrument-stroke-sm);
+}
+
+.kglab-turn-ball-center {
+  stroke: var(--kglab-color-instrument-inset-edge);
+  stroke-width: var(--kglab-instrument-stroke-sm);
+}
+
+.kglab-turn-ball {
+  fill: var(--kglab-color-instrument-ball);
+  stroke: var(--kglab-color-instrument-marking-muted);
+  stroke-width: var(--kglab-instrument-stroke-xs);
+}

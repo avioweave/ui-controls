@@ -1,0 +1,81 @@
+.kglab-compass-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--kglab-space-xs);
+  width: 100%;
+}
+
+.kglab-compass-strip--disabled {
+  opacity: var(--kglab-opacity-disabled);
+}
+
+.kglab-compass-strip-track {
+  position: relative;
+  width: 100%;
+  height: 1.8rem;
+  border-radius: var(--kglab-radius-sm);
+  background: var(--kglab-color-surface);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  overflow: hidden;
+}
+
+.kglab-compass-strip-cardinal {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: var(--kglab-text-xs);
+  font-weight: var(--kglab-weight-semibold);
+  opacity: var(--kglab-opacity-dim);
+  pointer-events: none;
+  user-select: none;
+  color: inherit;
+}
+
+.kglab-compass-strip-cardinal--major {
+  font-size: var(--kglab-text-lg);
+  opacity: var(--kglab-opacity-strong);
+}
+
+.kglab-compass-strip-marker {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: var(--kglab-text-md);
+  pointer-events: none;
+  user-select: none;
+}
+
+.kglab-compass-strip-needle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--kglab-color-accent);
+  pointer-events: none;
+}
+
+.kglab-compass-strip-needle::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--kglab-color-accent);
+}
+
+.kglab-compass-strip-heading {
+  font-size: var(--kglab-text-sm);
+  font-variant-numeric: tabular-nums;
+  opacity: var(--kglab-opacity-strong);
+}

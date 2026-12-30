@@ -1,0 +1,22 @@
+.kglab-panel {
+  display: grid;
+  gap: var(--kglab-space-2xl);
+  padding: var(--kglab-space-3xl) var(--kglab-space-3xl);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+  border-radius: var(--kglab-radius-3xl);
+  background: var(--kglab-color-panel);
+  box-shadow: var(--kglab-elevation-2xl) var(--kglab-color-shadow);
+}
+
+.kglab-panel h3,
+.kglab-panel strong {
+  margin: 0;
+}
+
+.kglab-eyebrow {
+  margin: 0;
+  font-size: var(--kglab-text-sm);
+  letter-spacing: var(--kglab-tracking-wider);
+  text-transform: uppercase;
+  color: var(--kglab-color-accent);
+}

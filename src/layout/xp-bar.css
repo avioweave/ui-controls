@@ -1,0 +1,117 @@
+.kglab-xp-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kglab-space-2xs);
+}
+
+.kglab-xp-bar-track {
+  height: 0.5rem;
+  border-radius: var(--kglab-radius-sm);
+  background: var(--kglab-color-surface-hover);
+  overflow: hidden;
+}
+
+/*
+ * `width: 0` rather than nothing: an inline width is the only thing that fills
+ * this, and an invalid one is dropped by the browser. A block box with no width
+ * is `auto` - the whole track - so the failure mode of a bad value would be a
+ * full bar. Empty is the honest default.
+ */
+.kglab-xp-bar-fill {
+  width: 0;
+  height: 100%;
+  border-radius: var(--kglab-radius-sm);
+  background: linear-gradient(
+    to right,
+    var(--kglab-color-info),
+    var(--kglab-color-accent)
+  );
+  transition: width var(--kglab-duration-xl) var(--kglab-ease-standard);
+}
+
+@keyframes kglab-xp-gain-glow {
+  0% {
+    filter: brightness(1);
+  }
+  40% {
+    filter: brightness(1.6);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+@keyframes kglab-xp-level-up {
+  0% {
+    filter: brightness(1) drop-shadow(0 0 0 transparent);
+  }
+  30% {
+    filter: brightness(1.8)
+      drop-shadow(var(--kglab-glow-md) var(--kglab-color-accent));
+  }
+  60% {
+    filter: brightness(1.4)
+      drop-shadow(var(--kglab-glow-sm) var(--kglab-color-accent));
+  }
+  100% {
+    filter: brightness(1) drop-shadow(0 0 0 transparent);
+  }
+}
+
+.kglab-xp-bar-flash-gain .kglab-xp-bar-fill {
+  animation: kglab-xp-gain-glow var(--kglab-duration-xl)
+    var(--kglab-ease-decelerate);
+}
+
+.kglab-xp-bar-flash-level-up .kglab-xp-bar-track {
+  animation: kglab-xp-level-up var(--kglab-duration-2xl)
+    var(--kglab-ease-decelerate);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-xp-bar-fill {
+    transition: none;
+  }
+
+  .kglab-xp-bar-flash-gain .kglab-xp-bar-fill,
+  .kglab-xp-bar-flash-level-up .kglab-xp-bar-track {
+    animation: none;
+  }
+}
+
+.kglab-xp-bar-fill-max {
+  background: linear-gradient(
+    to right,
+    var(--kglab-color-warning),
+    var(--kglab-color-success)
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kglab-xp-bar-fill-max {
+    animation: kglab-xp-shimmer var(--kglab-cycle-xl) var(--kglab-ease-linear)
+      infinite;
+    background-size: 200% 100%;
+  }
+}
+
+@keyframes kglab-xp-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.kglab-xp-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--kglab-text-sm);
+  color: var(--kglab-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.kglab-xp-bar-level {
+  font-weight: var(--kglab-weight-semibold);
+}

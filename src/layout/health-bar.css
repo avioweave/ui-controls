@@ -1,0 +1,101 @@
+.kglab-health-bar {
+  position: relative;
+  height: 1.5rem;
+  overflow: hidden;
+  border-radius: var(--kglab-radius-md);
+  background: var(--kglab-color-surface);
+  border: var(--kglab-border-hairline) solid var(--kglab-color-border);
+}
+
+/*
+ * `width: 0` rather than nothing: an inline width is the only thing that fills
+ * this, and an invalid one is dropped by the browser. A block box with no width
+ * is `auto` - the whole track - so the failure mode of a bad value would be a
+ * full bar. Empty is the honest default.
+ */
+.kglab-health-bar-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  transition:
+    width var(--kglab-duration-lg) var(--kglab-ease-standard),
+    background var(--kglab-duration-lg) var(--kglab-ease-standard);
+}
+
+.kglab-health-bar-healthy .kglab-health-bar-fill {
+  background: linear-gradient(
+    to right,
+    var(--kglab-color-info),
+    var(--kglab-color-success)
+  );
+}
+
+.kglab-health-bar-low .kglab-health-bar-fill {
+  background: linear-gradient(
+    to right,
+    var(--kglab-color-accent),
+    var(--kglab-color-warning)
+  );
+}
+
+.kglab-health-bar-critical .kglab-health-bar-fill {
+  background: linear-gradient(
+    to right,
+    var(--kglab-color-danger),
+    var(--kglab-color-danger-text)
+  );
+}
+
+.kglab-health-bar-label {
+  position: absolute;
+  inset: 0;
+  z-index: var(--kglab-layer-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--kglab-text-sm);
+  font-weight: var(--kglab-weight-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--kglab-color-text);
+  pointer-events: none;
+  text-shadow: var(--kglab-elevation-sm) var(--kglab-color-shadow-heavy);
+}
+
+.kglab-health-bar-flash-damage {
+  animation: kglab-health-flash-damage var(--kglab-duration-xl)
+    var(--kglab-ease-decelerate);
+}
+
+.kglab-health-bar-flash-heal {
+  animation: kglab-health-flash-heal var(--kglab-duration-xl)
+    var(--kglab-ease-decelerate);
+}
+
+@keyframes kglab-health-flash-damage {
+  0% {
+    box-shadow: inset var(--kglab-glow-lg) var(--kglab-color-danger);
+  }
+  100% {
+    box-shadow: none;
+  }
+}
+
+@keyframes kglab-health-flash-heal {
+  0% {
+    box-shadow: inset var(--kglab-glow-lg) var(--kglab-color-success);
+  }
+  100% {
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kglab-health-bar-fill {
+    transition: none;
+  }
+
+  .kglab-health-bar-flash-damage,
+  .kglab-health-bar-flash-heal {
+    animation: none;
+  }
+}
