@@ -58,6 +58,25 @@ readiness evidence for his decision, not a publish.
    `"publishConfig": {"access": "public"}` so a future `npm publish` works with no extra flag,
    durable in git rather than depending on remembering `--access public` by hand.
 
+## One more real finding: test suite has occasional flakiness under load
+
+Re-ran `npm test` five times on a completely fresh clone (`/tmp/verify-ui-controls`) to confirm
+the fix landed correctly. Four runs: 313/313 files, 2553/2553 tests, clean. One run: 4 tests
+failed, all in `src/layout/inventory-grid.test.tsx` (arrow-key focus movement / roving tab stop).
+Re-running that single file in isolation immediately after (`vitest run --project=units
+src/layout/inventory-grid.test.tsx`) passed 32/32 — it only fails as part of the full parallel
+suite, not on its own. This is the same category of issue the README already documents for
+`isInlineReversed` (real-timer, real-DOM-focus `userEvent` interactions that are sensitive to
+CPU contention when many test files run concurrently), just a different test file hitting it.
+Did not chase a fix for this occurrence: it didn't reproduce across 3 follow-up full-suite runs,
+so there's no reliable repro to debug against within this audit, and the project's own docs
+already flag this general class of flake as a known, pre-existing, load-sensitive quirk rather
+than a correctness bug in the ported component. Recording it here so Lewis isn't surprised by an
+occasional red CI run if/when this repo gets a CI workflow — worth a follow-up if it recurs
+often enough to get a reliable repro (likely fix: switch the affected `userEvent` calls to
+`vi.useFakeTimers()` + `advanceTimersByTime`, matching however `isInlineReversed`'s own flake was
+eventually handled, if it was).
+
 ## Not changed, and why
 
 - `README.md`'s "Install (from source, for now)" section correctly says "No published package
