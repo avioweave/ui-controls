@@ -6,6 +6,8 @@ reports/
 .DS_Store
 vitest-reports/
 .vitest-localstorage.db
+.vitest-localstorage.db-shm
+.vitest-localstorage.db-wal
 dist/
 node_modules/
 coverage/

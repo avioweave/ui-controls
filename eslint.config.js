@@ -1,6 +1,3 @@
-// For more info, see https://github.com/storybookjs/eslint-plugin-storybook#configuration-flat-config-format
-import storybook from 'eslint-plugin-storybook';
-
 import js from '@eslint/js';
 import tseslint from '@typescript-eslint/eslint-plugin';
 import tsParser from '@typescript-eslint/parser';
@@ -12,7 +9,6 @@ export default [
       'dist/**',
       'coverage/**',
       'node_modules/**',
-      'storybook-static/**',
     ],
   },
   js.configs.recommended,
@@ -47,5 +43,4 @@ export default [
       '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
     },
   },
-  ...storybook.configs['flat/recommended'],
 ];

@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "description": "Browser-side game UI controls: action bars, radial menus, direction pads, HUD bars, inventory grids, dialogs, forms and more. React, MIT, ported from Kognabo.",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/avioweave/ui-controls.git"
